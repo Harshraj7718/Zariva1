@@ -9,7 +9,8 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --jet:#000000;
@@ -620,7 +621,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 06 philosophy */
 .philo{position:relative;overflow:hidden;padding:clamp(90px,12vw,170px) 0}
-.philo .bg{position:absolute;inset:0;background:url(assets/img/p3.webp) center/cover;opacity:.28;filter:grayscale(.3)}
+.philo .bg{position:absolute;inset:0;background:var(--philo,none) center/cover;opacity:.28;filter:grayscale(.3)}
 .philo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--jet) 20%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.8))}
 .philo .grid{position:relative}
 .philo blockquote{font-size:clamp(28px,3.8vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.08;max-width:22ch}
@@ -842,7 +843,7 @@ html.loading .hero-sub{animation-play-state:paused}
 /* final cta */
 .final{--jet:#031503;--jet-2:#062006;position:relative;isolation:isolate;overflow:hidden;background:var(--lime);color:var(--ink);text-align:center;padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
 .final .eyebrow{display:block;margin-bottom:22px}
-.final::after{content:"";position:absolute;left:0;right:0;top:50%;height:min(78%,560px);transform:translateY(-52%);z-index:-2;pointer-events:none;background:url(assets/img/contact-hands.webp) center/100% 100% no-repeat;opacity:.62;mix-blend-mode:multiply}
+.final::after{content:"";position:absolute;left:0;right:0;top:50%;height:min(78%,560px);transform:translateY(-52%);z-index:-2;pointer-events:none;background:var(--hands,none) center/100% 100% no-repeat;opacity:.62;mix-blend-mode:multiply}
 #lpf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .final h2{font-size:clamp(38px,8vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;text-shadow:0 4px 40px rgba(121,217,0,.9)}
 .final h3{margin:30px 0 26px;font-size:20px;font-weight:600}
@@ -1099,7 +1100,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 
 <!-- HERO -->
 <section class="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="assets/video/hero.webp"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+  <video autoplay muted loop playsinline preload="auto" poster="assets/video/hero.webp"><source src="assets/video/hero.mp4?v=2" type="video/mp4"></video>
   <div class="inner">
     <div class="row">
       <span class="eyebrow lime">Founder Personal Branding Studio</span>
@@ -1140,7 +1141,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
   <div class="xp-pin">
     <div class="xp-bg" id="xpBg"><img src="assets/video/sand.webp" alt=""></div>
     <div class="xp-media" id="film" role="button" tabindex="0" aria-label="Play or pause the Zarivaa reel">
-      <video id="filmVid" muted loop playsinline preload="metadata" poster="assets/video/sand.webp"><source src="assets/video/sand.mp4" type="video/mp4"></video>
+      <video id="filmVid" muted loop playsinline preload="metadata" poster="assets/video/sand.webp"><source src="assets/video/sand.mp4?v=2" type="video/mp4"></video>
       <div class="xp-shade" id="xpShade"></div>
       <span class="play" id="xpPlay"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
     </div>
@@ -1197,13 +1198,13 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     <div class="dots" id="dots"></div>
   </div>
   <div class="strip" id="strip">
-    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/hero.webp" data-auto><source src="assets/video/hero.mp4" type="video/mp4"></video></div><div class="meta"><span>Brand film</span><span>Cinematic</span></div></div>
-    <div class="clip tall"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/reel-search.webp" data-auto><source src="assets/video/reel-search.mp4" type="video/mp4"></video></div><div class="meta"><span>Social reel</span><span>9:16</span></div></div>
-    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/ocean.webp" data-auto><source src="assets/video/ocean.mp4" type="video/mp4"></video></div><div class="meta"><span>Campaign creative</span><span>Amplification</span></div></div>
+    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/hero.webp" data-auto><source src="assets/video/hero.mp4?v=2" type="video/mp4"></video></div><div class="meta"><span>Brand film</span><span>Cinematic</span></div></div>
+    <div class="clip tall"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/reel-search.webp" data-auto><source src="assets/video/reel-search.mp4?v=2" type="video/mp4"></video></div><div class="meta"><span>Social reel</span><span>9:16</span></div></div>
+    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/ocean.webp" data-auto><source src="assets/video/ocean.mp4?v=2" type="video/mp4"></video></div><div class="meta"><span>Campaign creative</span><span>Amplification</span></div></div>
     <div class="clip"><div class="m"><img src="assets/img/p11.webp" alt="Painted horse mural with a real horse in front" loading="lazy" decoding="async"></div><div class="meta"><span>Creative direction</span><span>Art</span></div></div>
-    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/pier.webp" data-auto><source src="assets/video/pier.mp4" type="video/mp4"></video></div><div class="meta"><span>Founder story</span><span>Personal brand</span></div></div>
+    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/pier.webp" data-auto><source src="assets/video/pier.mp4?v=2" type="video/mp4"></video></div><div class="meta"><span>Founder story</span><span>Personal brand</span></div></div>
     <div class="clip"><div class="m"><img src="assets/img/p1.webp" alt="Typewriter with the word Newspaper" loading="lazy" decoding="async"></div><div class="meta"><span>Storytelling</span><span>Copy</span></div></div>
-    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/bridge.webp" data-auto><source src="assets/video/bridge.mp4" type="video/mp4"></video></div><div class="meta"><span>Launch film</span><span>Campaign</span></div></div>
+    <div class="clip"><div class="m"><video muted loop playsinline preload="none" data-poster="assets/video/bridge.webp" data-auto><source src="assets/video/bridge.mp4?v=2" type="video/mp4"></video></div><div class="meta"><span>Launch film</span><span>Campaign</span></div></div>
   </div>
 </section>
 
@@ -1299,7 +1300,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       <div class="pg-sheet-wrap" aria-hidden="true"><span class="pg-sheet"></span></div>
       <span class="pg-rings" aria-hidden="true"></span>
       <span class="pg-tape tp4" aria-hidden="true"></span>
-      <img class="pg-cut c-gs" src="assets/img/cut-geese.png" alt="" loading="lazy" decoding="async" draggable="false">
+      <img class="pg-cut c-gs" src="assets/img/cut-geese.webp" alt="" loading="lazy" decoding="async" draggable="false">
 
       <svg class="pg-orn" viewBox="-6 -10 132 620" aria-hidden="true"><path class="o-s" pathLength="1" d="M60 40 C 60 80, 40 100, 60 140 S 82 210, 60 250 S 38 320, 60 360 S 82 430, 60 470"/><path class="o-s" pathLength="1" d="M60 44 C 36 34, 34 8, 60 2 C 86 8, 84 34, 60 44Z"/><path class="o-s" pathLength="1" d="M60 44 C 40 44, 14 34, 12 14 C 34 14, 52 26, 60 44Z"/><path class="o-s" pathLength="1" d="M60 44 C 80 44, 106 34, 108 14 C 86 14, 68 26, 60 44Z"/><path class="o-s" pathLength="1" d="M60 12 C 54 22, 54 32, 60 42 C 66 32, 66 22, 60 12Z"/><path class="o-d" pathLength="1" d="M60 -4 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path class="o-s" pathLength="1" d="M62 110L63.1 113.6L64.8 116.9L66.8 119.8L69.2 122.2L71.9 124.1L74.7 125.6L77.6 126.5L80.5 127L83.3 127L86 126.6L88.5 125.8L90.8 124.7L92.8 123.3L94.4 121.6L95.8 119.8L96.8 117.8L97.5 115.8L97.8 113.8L97.8 111.9L97.5 110L97 108.3L96.2 106.7L95.2 105.3L94.1 104.1L92.8 103.2L91.4 102.5L90 102.1L88.7 101.8L87.3 101.8L86 102L84.8 102.4L83.7 102.9L82.8 103.6L81.9 104.4L81.3 105.3L80.8 106.2L80.5 107.2L80.3 108.2L80.3 109.1L80.5 110L80.7 110.8L81.1 111.6L81.6 112.3L82.1 112.8L82.7 113.3L83.4 113.6L84.1 113.8L84.7 113.9L85.4 113.9L86 113.8L86.6 113.7L87.1 113.4L87.6 113.1L87.9 112.7L88.3 112.3L88.5 111.8L88.6 111.3L88.7 110.9L88.7 110.4L88.7 110"/><path class="o-f" pathLength="1" d="M60 98C62.4 84.6 75.5 76.5 86.6 76.9C82 87.4 72.5 97.3 60 98Z"/><path class="o-f" pathLength="1" d="M60 128C72 127.3 81.6 137 83.5 146.6C73.5 144.8 63.1 138.6 60 128Z"/><path class="o-s" pathLength="1" d="M58 190L56.9 193.6L55.2 196.9L53.2 199.8L50.8 202.2L48.1 204.1L45.3 205.6L42.4 206.5L39.5 207L36.7 207L34 206.6L31.5 205.8L29.2 204.7L27.2 203.3L25.6 201.6L24.2 199.8L23.2 197.8L22.5 195.8L22.2 193.8L22.2 191.9L22.5 190L23 188.3L23.8 186.7L24.8 185.3L25.9 184.1L27.2 183.2L28.6 182.5L30 182.1L31.3 181.8L32.7 181.8L34 182L35.2 182.4L36.3 182.9L37.2 183.6L38.1 184.4L38.7 185.3L39.2 186.2L39.5 187.2L39.7 188.2L39.7 189.1L39.5 190L39.3 190.8L38.9 191.6L38.4 192.3L37.9 192.8L37.3 193.3L36.6 193.6L35.9 193.8L35.3 193.9L34.6 193.9L34 193.8L33.4 193.7L32.9 193.4L32.4 193.1L32.1 192.7L31.7 192.3L31.5 191.8L31.4 191.3L31.3 190.9L31.3 190.4L31.3 190"/><path class="o-f" pathLength="1" d="M60 178C46.4 178.7 35.5 167.8 33.4 156.9C44.7 159 56.5 166 60 178Z"/><path class="o-f" pathLength="1" d="M60 208C57.9 219.9 46.4 227 36.5 226.6C40.6 217.3 49 208.6 60 208Z"/><path class="o-s" pathLength="1" d="M62 270L63.1 273.6L64.8 276.9L66.8 279.8L69.2 282.2L71.9 284.1L74.7 285.6L77.6 286.5L80.5 287L83.3 287L86 286.6L88.5 285.8L90.8 284.7L92.8 283.3L94.4 281.6L95.8 279.8L96.8 277.8L97.5 275.8L97.8 273.8L97.8 271.9L97.5 270L97 268.3L96.2 266.7L95.2 265.3L94.1 264.1L92.8 263.2L91.4 262.5L90 262.1L88.7 261.8L87.3 261.8L86 262L84.8 262.4L83.7 262.9L82.8 263.6L81.9 264.4L81.3 265.3L80.8 266.2L80.5 267.2L80.3 268.2L80.3 269.1L80.5 270L80.7 270.8L81.1 271.6L81.6 272.3L82.1 272.8L82.7 273.3L83.4 273.6L84.1 273.8L84.7 273.9L85.4 273.9L86 273.8L86.6 273.7L87.1 273.4L87.6 273.1L87.9 272.7L88.3 272.3L88.5 271.8L88.6 271.3L88.7 270.9L88.7 270.4L88.7 270"/><path class="o-f" pathLength="1" d="M60 258C62.4 244.6 75.5 236.5 86.6 236.9C82 247.4 72.5 257.3 60 258Z"/><path class="o-f" pathLength="1" d="M60 288C72 287.3 81.6 297 83.5 306.6C73.5 304.8 63.1 298.6 60 288Z"/><path class="o-s" pathLength="1" d="M58 350L56.9 353.6L55.2 356.9L53.2 359.8L50.8 362.2L48.1 364.1L45.3 365.6L42.4 366.5L39.5 367L36.7 367L34 366.6L31.5 365.8L29.2 364.7L27.2 363.3L25.6 361.6L24.2 359.8L23.2 357.8L22.5 355.8L22.2 353.8L22.2 351.9L22.5 350L23 348.3L23.8 346.7L24.8 345.3L25.9 344.1L27.2 343.2L28.6 342.5L30 342.1L31.3 341.8L32.7 341.8L34 342L35.2 342.4L36.3 342.9L37.2 343.6L38.1 344.4L38.7 345.3L39.2 346.2L39.5 347.2L39.7 348.2L39.7 349.1L39.5 350L39.3 350.8L38.9 351.6L38.4 352.3L37.9 352.8L37.3 353.3L36.6 353.6L35.9 353.8L35.3 353.9L34.6 353.9L34 353.8L33.4 353.7L32.9 353.4L32.4 353.1L32.1 352.7L31.7 352.3L31.5 351.8L31.4 351.3L31.3 350.9L31.3 350.4L31.3 350"/><path class="o-f" pathLength="1" d="M60 338C46.4 338.7 35.5 327.8 33.4 316.9C44.7 319 56.5 326 60 338Z"/><path class="o-f" pathLength="1" d="M60 368C57.9 379.9 46.4 387 36.5 386.6C40.6 377.3 49 368.6 60 368Z"/><path class="o-s" pathLength="1" d="M62 430L63.1 433.6L64.8 436.9L66.8 439.8L69.2 442.2L71.9 444.1L74.7 445.6L77.6 446.5L80.5 447L83.3 447L86 446.6L88.5 445.8L90.8 444.7L92.8 443.3L94.4 441.6L95.8 439.8L96.8 437.8L97.5 435.8L97.8 433.8L97.8 431.9L97.5 430L97 428.3L96.2 426.7L95.2 425.3L94.1 424.1L92.8 423.2L91.4 422.5L90 422.1L88.7 421.8L87.3 421.8L86 422L84.8 422.4L83.7 422.9L82.8 423.6L81.9 424.4L81.3 425.3L80.8 426.2L80.5 427.2L80.3 428.2L80.3 429.1L80.5 430L80.7 430.8L81.1 431.6L81.6 432.3L82.1 432.8L82.7 433.3L83.4 433.6L84.1 433.8L84.7 433.9L85.4 433.9L86 433.8L86.6 433.7L87.1 433.4L87.6 433.1L87.9 432.7L88.3 432.3L88.5 431.8L88.6 431.3L88.7 430.9L88.7 430.4L88.7 430"/><path class="o-f" pathLength="1" d="M60 418C62.4 404.6 75.5 396.5 86.6 396.9C82 407.4 72.5 417.3 60 418Z"/><path class="o-f" pathLength="1" d="M60 448C72 447.3 81.6 457 83.5 466.6C73.5 464.8 63.1 458.6 60 448Z"/><path class="o-d" pathLength="1" d="M30 150 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M92 230 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M28 310 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M94 390 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M60 262 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M60 340 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-s" pathLength="1" d="M60 480 C 40 470, 16 478, 6 500 C 24 492, 40 496, 52 508"/><path class="o-s" pathLength="1" d="M60 480 C 80 470, 104 478, 114 500 C 96 492, 80 496, 68 508"/><path class="o-s" pathLength="1" d="M52 506 C 40 512, 28 516, 20 512"/><path class="o-s" pathLength="1" d="M68 506 C 80 512, 92 516, 100 512"/><path class="o-s" pathLength="1" d="M43 504 C 31 516, 21 521, 17 519"/><path class="o-s" pathLength="1" d="M77 504 C 89 516, 99 521, 103 519"/><path class="o-s" pathLength="1" d="M34 502 C 22 520, 14 526, 14 526"/><path class="o-s" pathLength="1" d="M86 502 C 98 520, 106 526, 106 526"/><path class="o-s" pathLength="1" d="M25 500 C 13 524, 7 531, 11 533"/><path class="o-s" pathLength="1" d="M95 500 C 107 524, 113 531, 109 533"/><path class="o-f" pathLength="1" d="M60 484 c-8 0 -12 7 -12 14 c0 9 6 15 12 15 c6 0 12 -6 12 -15 c0 -7 -4 -14 -12 -14Z"/><path class="o-s" pathLength="1" d="M60 540 L 60 590"/><path class="o-d" pathLength="1" d="M60 596 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/></svg>
 
@@ -1310,7 +1311,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
         <span class="aside hand"><svg class="draw" viewBox="0 0 60 26" aria-hidden="true"><path pathLength="1" d="M56 8 C 40 2, 18 6, 6 20 M6 20 L 5 9 M6 20 L 17 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>the whole point</span>
       </div>
       <p class="reveal dim">Personal branding isn't about fame; it's about building an audience that understands who you are and why your work matters. AI, technology, creativity and intelligent systems can free founders to focus on innovation, leadership and growth.</p>
-      <figure class="pg-eyes" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-eyes2.png" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pg-eyes" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-eyes2.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>
 
 
 
@@ -1333,14 +1334,14 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     <article class="page page-2">
       <div class="pg-sheet-wrap" aria-hidden="true"><span class="pg-sheet"></span></div>
       <span class="pg-rings" aria-hidden="true"></span>
-      <span class="pg-tape tp5" aria-hidden="true"></span><img class="pg-cut c-sip" src="assets/img/cut-sip.png" alt="" loading="lazy" decoding="async" draggable="false"><span class="pg-tape tp6" aria-hidden="true"></span>
-      <img class="pg-cut c-lap" src="assets/img/cut-laptop.png" alt="" loading="lazy" decoding="async" draggable="false">
+      <span class="pg-tape tp5" aria-hidden="true"></span><img class="pg-cut c-sip" src="assets/img/cut-sip.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="pg-tape tp6" aria-hidden="true"></span>
+      <img class="pg-cut c-lap" src="assets/img/cut-laptop.webp" alt="" loading="lazy" decoding="async" draggable="false">
 
       <h2 class="note-h hand reveal">Identity <span class="ul">&amp; business<svg class="draw" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 60 6, 130 3, 190 9 S 272 16, 296 6" fill="none" stroke="#79D900" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path pathLength="1" d="M36 21 C 110 15, 200 16, 276 13" fill="none" stroke="#79D900" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>, together.</h2>
 
       <p class="reveal dim">Zarivaa aims to bring identity, strategy, creativity, technology and business expansion together. Founders should not have to choose between building a successful business and building an identity of their own. <span class="circ">They deserve both.<svg class="draw" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M112 7 C 44 2, 5 22, 9 44 C 13 68, 82 79, 142 72 C 191 66, 199 40, 186 24 C 171 7, 122 2, 72 9" fill="none" stroke="#002400" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
       <p class="reveal dim">We put AI and intelligent systems to work behind the scenes, so founders can focus on decisions, innovation and growth.</p>
-      <figure class="pg-eyes pg-city" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-city.png" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pg-eyes pg-city" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-city.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>
       <div class="note-row reveal">
         <p>We're not here just to build brands. We're here to help the people behind them become impossible to overlook.</p>
         <span class="aside hand"><svg class="draw" viewBox="0 0 60 26" aria-hidden="true"><path pathLength="1" d="M56 8 C 40 2, 18 6, 6 20 M6 20 L 5 9 M6 20 L 17 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>that's the promise</span>
@@ -1433,11 +1434,11 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     <h2 class="reveal" style="margin-top:14px">Documented openly.</h2>
     <p class="reveal">We want to document that journey openly: the decisions we make, the strategies we test, the content we create, the community we build and the systems we put in place.</p>
     <div class="gallery">
-      <figure class="reveal" style="--bgimg:url(assets/img/doc-1.png)"><img src="assets/img/doc-1.png" alt="Marble statue of a thinker with an open head showing a brain" loading="lazy" decoding="async"><figcaption><span>Decisions</span><span>Made</span></figcaption></figure>
-      <figure class="reveal" style="--bgimg:url(assets/img/doc-2.webp?v=2)"><img src="assets/img/doc-2.webp?v=2" alt="Two chess pieces topped with human heads on a red and black board" loading="lazy" decoding="async"><figcaption><span>Strategies</span><span>Tested</span></figcaption></figure>
-      <figure class="reveal" style="--bgimg:url(assets/img/doc-3.webp?v=2)"><img src="assets/img/doc-3.webp?v=2" alt="Poster: Baad mein? A man scratching his head, thinking" loading="lazy" decoding="async"><figcaption><span>Content</span><span>Created</span></figcaption></figure>
-      <figure class="reveal" style="--bgimg:url(assets/img/doc-4.webp)"><img src="assets/img/doc-4.webp" alt="Two men talking against an orange background" loading="lazy" decoding="async"><figcaption><span>Community</span><span>Built</span></figcaption></figure>
-      <figure class="reveal" style="--bgimg:url(assets/img/doc-5.webp)"><img src="assets/img/doc-5.webp" alt="A hand holding a circuit chip wired to scattered data panels" loading="lazy" decoding="async"><figcaption><span>Systems</span><span>In place</span></figcaption></figure>
+      <figure class="reveal" data-bg="assets/img/doc-1.webp"><img src="assets/img/doc-1.webp" alt="Marble statue of a thinker with an open head showing a brain" loading="lazy" decoding="async"><figcaption><span>Decisions</span><span>Made</span></figcaption></figure>
+      <figure class="reveal" data-bg="assets/img/doc-2.webp?v=2"><img src="assets/img/doc-2.webp?v=2" alt="Two chess pieces topped with human heads on a red and black board" loading="lazy" decoding="async"><figcaption><span>Strategies</span><span>Tested</span></figcaption></figure>
+      <figure class="reveal" data-bg="assets/img/doc-3.webp?v=2"><img src="assets/img/doc-3.webp?v=2" alt="Poster: Baad mein? A man scratching his head, thinking" loading="lazy" decoding="async"><figcaption><span>Content</span><span>Created</span></figcaption></figure>
+      <figure class="reveal" data-bg="assets/img/doc-4.webp"><img src="assets/img/doc-4.webp" alt="Two men talking against an orange background" loading="lazy" decoding="async"><figcaption><span>Community</span><span>Built</span></figcaption></figure>
+      <figure class="reveal" data-bg="assets/img/doc-5.webp"><img src="assets/img/doc-5.webp" alt="A hand holding a circuit chip wired to scattered data panels" loading="lazy" decoding="async"><figcaption><span>Systems</span><span>In place</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1551,7 +1552,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 
   // logo.png geometry (562×166): dot centre and radius, letter extents
   const DOT = [280.7, 12.9, 14], ZA_R = 151 / 562, VA_L = 286 / 562, END = 2.5;
-  const PACE = 1.5; // playback slow-down: the 2.5s timeline plays over ~3.75s
+  const PACE = .75; // playback speed-up: the 2.5s timeline plays over ~1.9s
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, p) => a + (b - a) * p;
   // damped spring, ζ = 0.8 (≈1.5% overshoot), settles in ~0.4s
@@ -2009,8 +2010,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       const was = vis; vis = en.isIntersecting;
       if (vis && !was && !still) requestAnimationFrame(tick);
     }).observe(fig);
-    fetch('assets/data/globe.json').then(r => r.json()).then(d => { dots = d.dots; rings = d.rings; render(); })
-      .catch(() => fig.classList.add('nodata'));
+    let gl = false;
+    new IntersectionObserver((es, o) => { if (gl || !es[0].isIntersecting) return; gl = true; o.disconnect();
+      fetch('assets/data/globe.json').then(r => r.json()).then(d => { dots = d.dots; rings = d.rings; render(); })
+        .catch(() => fig.classList.add('nodata')); }, { rootMargin: '900px 0px' }).observe(fig);
   })();
 
   // cursor: the Zarivaa logo. The dot leads (it is the hot spot); the "re" mark follows on a soft lag and
@@ -3532,6 +3535,23 @@ document.querySelectorAll('#vision .page').forEach(pg => {
     }
   };
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); open(); } }, { threshold: .12 }).observe(book);
+})();
+</script>
+<script>
+/* load the gallery's blurred backdrops only when they are near the screen */
+(() => {
+  const figs = [...document.querySelectorAll('.gallery figure[data-bg]')];
+  if (!figs.length) return;
+  const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.style.setProperty('--bgimg', 'url(' + e.target.dataset.bg + ')'); o.unobserve(e.target); } }), { rootMargin: '700px 0px' });
+  figs.forEach(f => io.observe(f));
+})();
+</script>
+<script>
+/* heavy background pictures load when their section is close */
+(() => {
+  const map = [['#apply', '--hands', 'assets/img/contact-hands.webp'], ['#one-life', '--philo', 'assets/img/p3.webp']];
+  map.forEach(([sel, v, url]) => { const el = document.querySelector(sel); if (!el) return;
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.style.setProperty(v, 'url(' + url + ')'); o.disconnect(); } }, { rootMargin: '1400px 0px' }).observe(el); });
 })();
 </script>
 </body>
