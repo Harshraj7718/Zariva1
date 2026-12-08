@@ -1150,6 +1150,31 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 #zm.zm-bot #zmLegL rect,#zm.zm-bot #zmLegR rect{fill:#000;stroke:#79D900}
 #zm.zm-bot #zmALo,#zm.zm-bot #zmARo{stroke:#79D900}
 #zm.zm-bot #zmALi,#zm.zm-bot #zmARi{stroke:#000}
+
+.zm-name{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);padding:2px 8px;border-radius:99px;background:#79D900;color:#0b140b;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35);pointer-events:none}
+@media (max-width:640px){.zm-name{font-size:9px;padding:1px 7px}}
+
+/* roadmap timeline on phones: a clear vertical list instead of the sideways pin */
+@media (max-width:760px){
+  .rtl{height:auto!important;margin-top:36px}
+  .rtl-stick{position:static!important;height:auto!important;padding:0!important;overflow:visible!important}
+  .rtl-slider{display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0 var(--gutter)!important;transform:none!important}
+  .rtl-img{width:min(62%,230px)!important;height:auto!important;margin:0 0 22px!important;display:block!important;border-radius:0!important}
+  .rtl-img img{width:100%!important}
+  .rtl-track{display:flex!important;flex-direction:column;height:auto!important;width:100%!important}
+  .rtl-axis,.rtl-st{display:none!important}
+  .rtl-row,.rtl-its,.rtl-its-b{display:contents!important}
+  .rtl-head{width:auto!important;height:auto!important;padding:0!important;order:0}
+  .rtl-head h3{width:auto!important;font-size:clamp(30px,9vw,40px)!important;line-height:1!important;margin-bottom:8px}
+  .rtl-sub p{font-size:13px!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:26px}
+  .rtl-it,.rtl-it.rtl-b{width:auto!important;height:auto!important;padding:0 0 28px 26px!important;margin-left:6px;border-left:1px solid var(--rc);position:relative}
+  .rtl-it:last-child{border-left-color:transparent}
+  .rtl-it::before{content:"";position:absolute;left:-6.5px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--rc)}
+  .rtl-t .rtl-tx,.rtl-b .rtl-tx{margin:0!important;display:block!important;height:auto!important}
+  .rtl-tx h4{font-size:19px!important;margin-bottom:6px!important}
+  .rtl-tx p{font-size:15px!important;line-height:1.5}
+  .rtl-it[data-id="w01"]{order:1}.rtl-it[data-id="w02"]{order:2}.rtl-it[data-id="w04"]{order:3}.rtl-it[data-id="w06"]{order:4}.rtl-it[data-id="w08"]{order:5}.rtl-it[data-id="w10"]{order:6}.rtl-it[data-id="w12"]{order:7}
+}
 </style>
 <script>(()=>{const r=document.documentElement;let on=true;try{on=!sessionStorage.getItem('zr-ld')||/[?&]loader\b/.test(location.search)}catch(e){}if(on)r.classList.add('loading','zr-ld')})()</script>
 </head>
@@ -3221,12 +3246,13 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       .to(txt, { yPercent: 0, duration: D, stagger: 0.02, ease: 'power2.out' }, 0);
     return tl;
   });
-  const mobile = () => innerWidth < 600;
+  const mobile = () => innerWidth <= 760;
   const POS = [[6, 26], [16, 36], [26, 46], [35, 55], [45, 65], [55, 75], [65, 85]];
   const POSM = [[22, 32], [28, 38], [36, 46], [45, 55], [52, 62], [60, 70], [69, 79]];
   let raf = 0;
   const update = () => {
     raf = 0;
+    if (mobile()) { tls.forEach(tl => tl && tl.progress(1)); gsap.set(slider, { clearProps: 'transform' }); gsap.set(line, { width: '0%' }); return; }
     const r = root.getBoundingClientRect(), H = root.offsetHeight, vh = innerHeight, sy = -r.top; // scroll past the track's top
     const p = clamp(sy / Math.max(1, H - vh));
     gsap.set(slider, { xPercent: (mobile() ? -57 : -65) * p });
@@ -3564,9 +3590,9 @@ document.querySelectorAll('#vision .page').forEach(pg => {
 <ellipse class="m-w" cx="40" cy="67" rx="4.2" ry="5.2" fill="#8a2b1b" stroke="#0b140b" stroke-width="2.4"/>
 </g><path id="zmALo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/><path id="zmARo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/>
 <path id="zmALi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/><path id="zmARi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/>
-</svg><span class="zm-host" id="zmHost"></span></div><div class="zm-b" id="zmB"></div></div>
+</svg><span class="zm-host" id="zmHost"></span></div><span class="zm-name">Zaru</span><div class="zm-b" id="zmB"></div></div>
 <script>
-/* Zari: a small mascot that jumps over headings and cards, hangs on section numbers and talks */
+/* Zaru: a small mascot that jumps over headings and cards, hangs on section numbers and talks */
 (() => {
   if (!window.gsap) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3671,7 +3697,7 @@ document.querySelectorAll('#vision .page').forEach(pg => {
     apply(Math.min(vw() - 80, Math.max(20, vw() * .5)), -120); gsap.set(zm, { opacity: 1 });
     jumpTo(t.el, t.kind); requestAnimationFrame(follow);
   };
-  /* drag Zari with the cursor or a finger */
+  /* drag Zaru with the cursor or a finger */
   let dr = null, moved = false;
   inner.addEventListener('pointerdown', e => {
     dr = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false }; moved = false;
@@ -3712,7 +3738,7 @@ document.querySelectorAll('#vision .page').forEach(pg => {
       window.__readSection(sec, { pitch: 1.7, rate: 1.2, onEnd: () => { stopReading(); mood('happy'); speak('All done! Tap me again anytime.', 2600); clearTimeout(timer); timer = setTimeout(hop, 3500); } });
       return;
     }
-    const lines = ["Hi, I'm Zari!", 'Boing!', 'Tickle tickle!', 'Scroll on, founder!'], t = lines[Math.floor(Math.random() * lines.length)];
+    const lines = ["Hi, I'm Zaru!", 'Boing! Zaru here!', 'Tickle tickle!', 'Scroll on, founder!'], t = lines[Math.floor(Math.random() * lines.length)];
     mood('happy'); speak(t, 2400);
     gsap.fromTo(inner, { scaleY: .8, scaleX: 1.18 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.35)' });
     const sy = window.speechSynthesis; if (sy && window.SpeechSynthesisUtterance) { sy.cancel(); const u = new SpeechSynthesisUtterance(t); u.pitch = 1.7; u.rate = 1.15; sy.speak(u); }
