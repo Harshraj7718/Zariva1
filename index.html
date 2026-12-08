@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&family=Great+Vibes&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --jet:#000000;
@@ -735,15 +735,8 @@ html.loading .hero-sub{animation-play-state:paused}
 .slots span{font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;color:rgba(241,241,233,.55)}
 .slots .you{border-style:solid;border-color:var(--lime);background:rgba(121,217,0,.06)}
 .slots .you span{color:var(--lime)}
-.slots > div{position:relative;overflow:hidden;border-style:solid;border-color:rgba(241,241,233,.14)}
-.slots > div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .9s var(--ease),filter .5s;filter:saturate(.95)}
-.slots > div::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.12) 55%,rgba(0,0,0,.35));pointer-events:none}
-.slots > div:hover img{transform:scale(1.06)}
-.slots small,.slots span{position:relative;z-index:2}
-.slots small{color:rgba(241,241,233,.8)}
-.slots span{color:var(--cream)}
-.slots .you{border-color:var(--lime);box-shadow:0 0 0 1px rgba(121,217,0,.4),0 0 28px -6px rgba(121,217,0,.45)}
-.slots .you span{color:var(--lime)}
+.slots small{color:var(--muted-d)}
+.slots .you{box-shadow:0 0 28px -10px rgba(121,217,0,.35)}
 @media (max-width:760px){.rm-steps{grid-template-columns:1fr}.rm-card,.rm-card.c2,.rm-card.c3{margin-top:0;min-height:0}.rm-card.c1::after,.rm-card.c2::after{display:none}.slots{grid-template-columns:repeat(2,1fr)}}
 
 /* faq */
@@ -986,11 +979,12 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 @media (max-width:760px){.ld-logo{width:72vw}.ld-tag{letter-spacing:.16em;white-space:normal;max-width:76vw;text-align:center;line-height:1.8;text-wrap:balance}}
 
 /* ---- vision: editorial slider ---- */
-.vis{background:#0b140b;color:var(--cream);padding:clamp(80px,10vw,150px) 0;position:relative;overflow:hidden}
-.vis::before{content:"";position:absolute;width:60vw;height:60vw;left:-20vw;top:-25vw;background:radial-gradient(closest-side,rgba(121,217,0,.12),transparent);pointer-events:none}
-.vis .wrap{max-width:1000px;position:relative}
+.vis{background:#000;color:var(--cream);position:relative;overflow:clip;padding:clamp(80px,10vw,150px) 0}
+
+.vis::before{display:none;content:"";position:absolute;width:60vw;height:60vw;left:-20vw;top:-25vw;background:radial-gradient(closest-side,rgba(121,217,0,.12),transparent);pointer-events:none}
+.vis .wrap{max-width:1000px}
 .v-kick{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
-.v-h{font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-bottom:clamp(40px,6vw,80px);color:var(--cream)}
+.v-h{font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-bottom:clamp(28px,5vh,64px);color:var(--cream)}
 .v-z{color:var(--lime);font-size:1.18em;font-weight:700}
 .v-card{display:flex;align-items:flex-start;gap:clamp(18px,4vw,56px)}
 .v-idx{font-size:clamp(72px,12vw,150px);font-weight:300;line-height:.85;color:rgba(241,241,233,.1);font-feature-settings:"tnum";user-select:none;flex:none;transition:color .5s}
@@ -1021,6 +1015,141 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 .v-ps{display:inline-block;margin-top:clamp(26px,3vw,40px);font-size:clamp(22px,2vw,28px);color:var(--lime);border-bottom:1px dashed rgba(121,217,0,.4)}
 @media (max-width:640px){.v-card{flex-direction:column;gap:6px}.v-idx{font-size:72px}.v-lines em{display:none}}
 @media (prefers-reduced-motion:reduce){.v-sl,.v-sl.on{transition:none}}
+
+/* ---- where we play: folder cards ---- */
+.deck-wrap{padding:0 var(--gutter);max-width:1320px}
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,3vw,44px) clamp(14px,1.8vw,24px);padding:clamp(30px,4vw,50px) 0 clamp(30px,5vw,70px)}
+.fc{cursor:pointer;--fr:#04170a;--pn:#04200c;--tx:#f1f1e9;--mu:rgba(241,241,233,.62);position:relative;height:clamp(350px,31vw,395px);padding:7px;border-radius:26px;background:var(--fr);color:var(--tx);opacity:0;translate:0 40px;transition:opacity .7s,translate .7s,box-shadow .4s;outline:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.fc.in{opacity:1;translate:0 0}
+.fc1{--fr:#c9d7c1;--pn:#e8ede2;--tx:#0b140b;--mu:rgba(11,20,11,.62)}
+.fc2{--fr:#030807;--pn:#0f1a14}
+.fc:hover,.fc:focus-visible{box-shadow:0 26px 50px -18px rgba(121,217,0,.28)}
+.fc-art{position:absolute;inset:7px;border-radius:20px;overflow:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fc-art::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.fc-art b{position:absolute;right:-4%;top:-6%;font-size:clamp(110px,11vw,150px);font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);filter:drop-shadow(0 6px 18px rgba(0,0,0,.35));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fc:hover .fc-art b{transform:translate(-6%,6%) rotate(-5deg)}
+.fc-pn{position:absolute;left:7px;right:7px;bottom:7px;top:31%;background:var(--pn);border-radius:0 20px 20px 20px;padding:16px 20px 18px;display:flex;flex-direction:column;transition:top .5s cubic-bezier(.2,.7,.2,1)}
+.fc-pn::before{content:"";position:absolute;left:0;top:-20px;width:44%;height:21px;background:var(--pn);border-radius:16px 0 0 0}
+.fc-pn::after{content:"";position:absolute;left:calc(44% - 12px);top:-20px;width:28px;height:21px;background:var(--pn);transform:skewX(40deg);transform-origin:bottom left;border-radius:0 12px 0 0}
+.fc:hover .fc-pn,.fc:focus-visible .fc-pn{top:25%}
+.fc-n{font-size:clamp(30px,3vw,40px);font-weight:400;letter-spacing:-.03em;line-height:1}
+.fc-ar{position:absolute;right:20px;top:20px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s,stroke .3s}
+.fc:hover .fc-ar{transform:translate(3px,-3px);stroke:var(--lime)}
+.fc1:hover .fc-ar{stroke:#2b6a00}
+.fc-tx{margin-top:clamp(10px,1.4vw,16px)}
+.fc-tx h3{font-size:clamp(15px,1.2vw,17px);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:8px}
+.fc-tx p{font-size:13px;line-height:1.45;color:var(--mu)}
+.fc-wide{grid-column:1/-1;height:clamp(260px,22vw,290px)}
+.fc-wide .fc-pn{top:34%}.fc-wide:hover .fc-pn{top:28%}
+.fc-wide .fc-tx{max-width:70ch}
+.fc-wide .fc-tx h3{font-size:clamp(18px,1.8vw,22px)}
+.fc-md{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(2,8,3,.72);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.fc-md.open{opacity:1;visibility:visible;transition:opacity .35s}
+.fc-md .fc{opacity:1;translate:none;cursor:default;height:auto;width:min(560px,100%);max-height:92vh;overflow:auto;transform:translateY(40px) scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fc-md.open .fc{transform:none}
+.fc-md .fc-art{position:relative;inset:auto;display:block;height:200px}
+.fc-md .fc-pn{position:relative;left:auto;right:auto;bottom:auto;top:auto;margin-top:26px;border-radius:0 23px 23px 23px;padding:22px 26px 26px}
+.fc-md .fc-tx h3{font-size:24px;margin-bottom:10px}
+.fc-md .fc-tx p{font-size:15px}
+.fc-md .fc-n{font-size:48px}
+.fc-ch{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fc-ch span{font-size:12px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid currentColor;opacity:.85}
+.fc-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 20px;border-radius:99px;background:var(--lime);color:#0b140b;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.fc-x{position:absolute;right:20px;top:20px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.fc-md .fc-ar{display:none}
+@media (max-width:980px){.fc-grid{grid-template-columns:repeat(2,1fr)}.fc{height:360px}}
+@media (max-width:640px){.fc-grid{grid-template-columns:1fr}.fc,.fc-wide{height:auto;min-height:350px}.fc-art b{font-size:110px}.fc-pn{top:34%}}
+@media (hover:none){.fc-pn{top:36%}}
+@media (prefers-reduced-motion:reduce){.fc{opacity:1;translate:none;transition:none}}
+
+/* compact folder cards: description lives in the popup */
+.fc-grid{grid-template-columns:repeat(5,1fr)!important;gap:clamp(30px,3vw,40px) 14px!important}
+.fc-grid .fc{height:clamp(240px,19vw,270px)!important}
+.fc-grid .fc-wide{grid-column:auto!important}
+.fc-grid .fc-tx p{display:none}
+.fc-grid .fc-pn{top:47%!important;padding:10px 14px 13px!important}
+.fc-grid .fc:hover .fc-pn,.fc-grid .fc:focus-visible .fc-pn{top:37%!important}
+.fc-grid .fc-n{font-size:clamp(20px,1.8vw,26px)!important}
+.fc-grid .fc-tx{margin-top:auto!important}
+.fc-grid .fc-tx h3{font-size:clamp(13px,1vw,15px)!important;margin:0!important;line-height:1.2!important}
+.fc-grid .fc-art b{font-size:clamp(90px,8vw,120px)!important}
+.fc-grid .fc-ar{right:16px!important;top:16px!important}
+@media (max-width:899px){.fc-grid{grid-template-columns:repeat(3,1fr)!important}.fc-grid .fc{height:250px!important}}
+@media (max-width:760px){.fc-grid{grid-template-columns:repeat(2,1fr)!important;gap:30px 12px!important}.fc-grid .fc{height:230px!important;min-height:0!important}.fc-grid .fc-tx h3{font-size:13.5px!important}}
+.gallery .gcut::before,.gallery .gcut::after{display:none}
+.gallery .gcut img{padding:11% 9% 15%;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 14px 12px rgba(0,0,0,.35));rotate:-3deg;transition:rotate .6s var(--ease),scale .6s var(--ease)}
+.gallery .gcut:nth-child(3) img{rotate:3deg}
+.gallery .gcut:hover img{rotate:0deg;scale:1.05}
+.gallery .gcut figcaption{color:#16200f}
+.doc-credit{margin-top:18px;font-size:11px;color:rgba(11,20,11,.5)}
+
+.fc-art{isolation:isolate}
+.fc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.04);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fc-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.35));pointer-events:none}
+.fc:hover .fc-art img{transform:scale(1.08)}
+
+.v-note{position:relative;padding-left:clamp(0px,7vw,110px)}
+.v-q{position:absolute;left:0;top:-.18em;font-family:"EB Garamond",Georgia,serif;font-size:clamp(120px,16vw,220px);line-height:1;color:rgba(121,217,0,.22);user-select:none}
+.v-letter p{font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:rgba(241,241,233,.72);max-width:62ch;margin:0 0 1.1em}
+.v-letter p.v-lead{font-size:clamp(22px,3vw,38px);font-weight:300;line-height:1.3;letter-spacing:-.02em;color:var(--cream);max-width:26em;margin-bottom:1em}
+.v-letter em{font-style:normal;color:var(--lime);background:linear-gradient(transparent 88%,rgba(121,217,0,.5) 0) no-repeat}
+.v-note .v-by{margin-top:clamp(26px,3vw,40px)}
+@media (max-width:640px){.v-note{padding-left:0;padding-top:34px}.v-q{top:-.05em}}
+
+.v-note .v-name{font-family:"Mrs Saint Delafield","Great Vibes",cursive;font-weight:400;font-size:clamp(46px,6vw,72px);line-height:.9;color:var(--cream);rotate:-3deg;transform-origin:left;position:relative;display:inline-block;padding-bottom:6px}
+.v-note .v-name::after{content:"";position:absolute;left:4%;right:-6%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lime),transparent);transform:rotate(1.5deg)}
+.v-note .v-by{align-items:flex-end}
+
+/* documented openly: photo grid */
+.gallery{grid-template-columns:repeat(6,1fr);grid-auto-rows:auto}
+.gallery figure:nth-child(1){grid-column:span 3;aspect-ratio:5/4}
+.gallery figure:nth-child(2){grid-column:span 3;aspect-ratio:auto;min-height:100%}
+.gallery figure:nth-child(n+3){grid-column:span 2;aspect-ratio:5/4}
+.gallery .gph{background:#0b140b!important}
+.gallery .gph::before{display:none}
+.gallery .gph img{position:absolute!important;inset:0;width:100%;height:100%!important;object-fit:cover!important;object-position:var(--op,center)!important;transition:transform 1s var(--ease)!important}
+.gallery .gph:hover img{transform:scale(1.06)!important}
+.gallery .gph figcaption{color:#f1f1e9}
+
+/* read-aloud buttons */
+.tts{position:absolute;top:22px;right:clamp(14px,3.5vw,44px);z-index:20;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;border-radius:99px;border:1px solid rgba(121,217,0,.45);background:rgba(8,14,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f1f1e9;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tts:hover,.tts.on{background:var(--lime);color:#0b140b;border-color:var(--lime)}
+.tts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tts .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.tts .bars i{width:3px;background:currentColor;border-radius:2px;animation:ttsB .8s ease-in-out infinite}
+.tts .bars i:nth-child(2){animation-delay:-.25s}.tts .bars i:nth-child(3){animation-delay:-.5s}
+@keyframes ttsB{0%,100%{height:4px}50%{height:14px}}
+.tts.on svg{display:none}.tts.on .bars{display:flex}
+.tts-now{background:rgba(121,217,0,.22)!important;box-shadow:0 0 0 6px rgba(121,217,0,.22);border-radius:4px;transition:background .3s}
+@media (max-width:640px){.tts{top:14px;padding:8px 11px 8px 9px;font-size:10px}.tts span.t{display:none}}
+
+/* zari the mascot */
+#zm{position:fixed;left:0;top:0;width:58px;height:72px;z-index:45;pointer-events:none;opacity:0;will-change:transform}
+#zm .zm-s{position:absolute;inset:0;transform-origin:50% 97%;pointer-events:auto;cursor:grab;touch-action:none}
+#zm.drag .zm-s{cursor:grabbing}
+#zm.zm-bot #zmSvg{display:none!important}
+#zm svg{width:100%;height:100%;overflow:visible;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35));-webkit-tap-highlight-color:transparent}
+#zm svg [class^="e-"],#zm svg [class^="m-"]{display:none}
+#zm svg[data-mood="normal"] .e-n,#zm svg[data-mood="normal"] .m-s,
+#zm svg[data-mood="happy"] .e-h,#zm svg[data-mood="happy"] .m-o,
+#zm svg[data-mood="wow"] .e-w,#zm svg[data-mood="wow"] .m-w,
+#zm svg[data-mood="wink"] .e-k,#zm svg[data-mood="wink"] .m-o{display:inline}
+#zm .blink{transform-box:fill-box;transform-origin:center;animation:zmBlink 4s infinite}
+#zm.drag svg{cursor:grabbing}
+@keyframes zmBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.zm-b{position:absolute;left:calc(100% + 4px);top:-14px;width:max-content;max-width:176px;background:#f1f1e9;color:#0b140b;font:600 12px/1.3 Inter,sans-serif;padding:8px 11px;border-radius:14px 14px 14px 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transform:scale(.6) translateY(6px);transform-origin:left bottom;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.zm-b.show{opacity:1;transform:none}
+.zm-b.flip{left:auto;right:calc(100% + 4px);border-radius:14px 14px 4px 14px;transform-origin:right bottom}
+@media (max-width:640px){#zm{width:46px;height:57px}.zm-b{font-size:11px;max-width:140px}}
+@media (prefers-reduced-motion:reduce){#zm .blink{animation:none}}
+
+#zm .zm-host{position:absolute;left:-9%;top:-2%;width:118%;aspect-ratio:1/1;pointer-events:none;display:none;filter:drop-shadow(1.6px 0 0 #79D900) drop-shadow(-1.6px 0 0 #79D900) drop-shadow(0 1.6px 0 #79D900) drop-shadow(0 -1.6px 0 #79D900) drop-shadow(0 6px 5px rgba(0,0,0,.4))}
+#zm.zm-bot .zm-host{display:block}
+#zm.zm-bot .zm-old{display:none}
+#zm.zm-bot svg{filter:none}
+#zm.zm-bot #zmLegL rect,#zm.zm-bot #zmLegR rect{fill:#000;stroke:#79D900}
+#zm.zm-bot #zmALo,#zm.zm-bot #zmARo{stroke:#79D900}
+#zm.zm-bot #zmALi,#zm.zm-bot #zmARi{stroke:#000}
 </style>
 <script>(()=>{const r=document.documentElement;let on=true;try{on=!sessionStorage.getItem('zr-ld')||/[?&]loader\b/.test(location.search)}catch(e){}if(on)r.classList.add('loading','zr-ld')})()</script>
 </head>
@@ -1052,7 +1181,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="hero">
   <video autoplay muted loop playsinline preload="auto" poster="assets/video/hero.webp"><source src="assets/video/hero.mp4?v=2" type="video/mp4"></video>
   <div class="inner">
     <div class="row">
@@ -1107,21 +1236,14 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       <div class="engine-top">
         <div>
           <h2 class="reveal">Where we play</h2>
-          <p class="reveal" style="margin-top:18px;color:var(--muted-d);max-width:44ch">Twelve disciplines, run by one team as one system around you and your business.</p>
+          <p class="reveal" style="margin-top:18px;color:var(--muted-d);max-width:44ch">Ten disciplines, run by one team as one system around you and your business.</p>
         </div>
-        <div class="kpis reveal"><div><strong>12</strong><span>Disciplines</span></div><div><strong>1</strong><span>Team</span></div><div><strong>1</strong><span>System</span></div></div>
+        <div class="kpis reveal"><div><strong>10</strong><span>Disciplines</span></div><div><strong>1</strong><span>Team</span></div><div><strong>1</strong><span>System</span></div></div>
       </div>
     </div>
   </div>
   <div class="wrap deck-wrap">
-      <div class="deck" id="deck">
-        <div class="deck-track"><div class="deck-stick">
-          <div class="deck-head"><span class="deck-name">Brand Strategy</span><span class="deck-count">01 / 12</span></div>
-          <div class="deck-stage" tabindex="0" role="group" aria-label="Deck of tickets, one for each of our twelve disciplines. Scroll, tap or use the arrow keys."></div>
-          <div class="deck-cap" aria-live="polite"></div>
-          <div class="deck-ui"><button class="deck-prev" type="button" aria-label="Previous ticket"><svg viewBox="0 0 16 16"><path d="M13.5 8h-11M6.5 4l-4 4 4 4"/></svg></button><p>Scroll the deck &middot; tap a ticket &middot; hold to breathe</p><button class="deck-next" type="button" aria-label="Next ticket"><svg viewBox="0 0 16 16"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></button></div>
-        </div></div>
-      </div>
+      <div class="fc-grid" id="deck-grid"><article class="fc fc0" tabindex="0" role="button" data-chips="Positioning|Messaging|Digital foundations"><span class="fc-art" style="background:radial-gradient(120% 90% at 20% 0%,#79D900,transparent 60%),radial-gradient(90% 90% at 100% 20%,#0b5a1c,transparent 70%),#04170a"><img src="assets/img/fc/01.jpg" alt="Strategy session at a whiteboard" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">01</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Brand Strategy &amp; Infrastructure</h3><p>Positioning, messaging, and digital foundations that define your edge and platform your growth.</p></div></div></article><article class="fc fc1" tabindex="0" role="button" data-chips="Signature formats|Social-first storytelling|Content production"><span class="fc-art" style="background:radial-gradient(90% 80% at 0% 100%,#ff5a00,transparent 60%),radial-gradient(90% 90% at 100% 0%,#ff9100,transparent 60%),radial-gradient(80% 80% at 60% 60%,#1a2a6b,transparent 70%),#10131f"><img src="assets/img/fc/02.jpg" alt="Film crew on a production set" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">02</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Creative Direction &amp; Content Production</h3><p>Signature formats and social-first storytelling designed to drive belief and move audiences.</p></div></div></article><article class="fc fc2" tabindex="0" role="button" data-chips="Channel growth|Content calendars|Community management"><span class="fc-art" style="background:radial-gradient(90% 70% at 50% 0%,#bfe3ff,transparent 65%),radial-gradient(80% 80% at 0% 100%,#79D900,transparent 60%),#06100c"><img src="assets/img/fc/03.jpg" alt="Social media apps on a phone" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">03</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Social &amp; Platform Management</h3><p>Channel growth, content calendars, and community management. Your brand, everywhere it matters.</p></div></div></article><article class="fc fc0" tabindex="0" role="button" data-chips="Multi-channel campaigns|Launches|Reach &amp; results"><span class="fc-art" style="background:radial-gradient(120% 90% at 20% 0%,#79D900,transparent 60%),radial-gradient(90% 90% at 100% 20%,#0b5a1c,transparent 70%),#04170a"><img src="assets/img/fc/04.jpg" alt="Billboard advertising" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">04</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Campaign Creative &amp; Amplification</h3><p>Brand moments that matter. Multi-channel campaigns and launches engineered for reach, results, and real impact.</p></div></div></article><article class="fc fc1" tabindex="0" role="button" data-chips="Newsletters|Gated resources|Exclusive activations"><span class="fc-art" style="background:radial-gradient(90% 80% at 0% 100%,#ff5a00,transparent 60%),radial-gradient(90% 90% at 100% 0%,#ff9100,transparent 60%),radial-gradient(80% 80% at 60% 60%,#1a2a6b,transparent 70%),#10131f"><img src="assets/img/fc/05.jpg" alt="Email inbox on a laptop" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">05</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Content Ecosystems &amp; Email</h3><p>Newsletters, gated resources, and exclusive activations that build loyalty, spark action, and keep your brand top-of-mind.</p></div></div></article><article class="fc fc2" tabindex="0" role="button" data-chips="Creator collabs|Brand alliances|Partnerships"><span class="fc-art" style="background:radial-gradient(90% 70% at 50% 0%,#bfe3ff,transparent 65%),radial-gradient(80% 80% at 0% 100%,#79D900,transparent 60%),#06100c"><img src="assets/img/fc/06.jpg" alt="Content creator taking a selfie" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">06</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Influencer &amp; Partnership Management</h3><p>From creator collabs to brand alliances, we get your story in the right hands and the right rooms.</p></div></div></article><article class="fc fc0" tabindex="0" role="button" data-chips="Strategy sessions|Skills sessions|Teams &amp; founders"><span class="fc-art" style="background:radial-gradient(120% 90% at 20% 0%,#79D900,transparent 60%),radial-gradient(90% 90% at 100% 20%,#0b5a1c,transparent 70%),#04170a"><img src="assets/img/fc/07.jpg" alt="Team workshop around a table" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">07</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Consulting &amp; Workshops</h3><p>Strategy and skills sessions for teams and founders. Install the system for your next shift.</p></div></div></article><article class="fc fc1" tabindex="0" role="button" data-chips="AI systems|Intelligent automation|Beyond manual operations"><span class="fc-art" style="background:radial-gradient(90% 80% at 0% 100%,#ff5a00,transparent 60%),radial-gradient(90% 90% at 100% 0%,#ff9100,transparent 60%),radial-gradient(80% 80% at 60% 60%,#1a2a6b,transparent 70%),#10131f"><img src="assets/img/fc/08.jpg" alt="AI robot" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">08</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Next-Generation Business Systems</h3><p>We help businesses move beyond manual operations. By putting next-generation AI and intelligent systems to work, we give founders the freedom to focus on decisions, innovation, and growth.</p></div></div></article><article class="fc fc2" tabindex="0" role="button" data-chips="Product catalogues|Listings|Marketplace management|Growth strategies"><span class="fc-art" style="background:radial-gradient(90% 70% at 50% 0%,#bfe3ff,transparent 65%),radial-gradient(80% 80% at 0% 100%,#79D900,transparent 60%),#06100c"><img src="assets/img/fc/09.jpg" alt="Shopping cart with parcels" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">09</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>Commerce Strategy &amp; Expansion</h3><p>We help brands expand their digital presence and strengthen their distribution across leading marketplaces, from product catalogues and listings to marketplace management and growth strategies.</p></div></div></article><article class="fc fc0 fc-wide" tabindex="0" role="button" data-chips="AI roadmap|Use-case discovery|Agents|Automations|Policy &amp; guardrails|Privacy|Brand safety"><span class="fc-art" style="background:radial-gradient(120% 90% at 20% 0%,#79D900,transparent 60%),radial-gradient(90% 90% at 100% 20%,#0b5a1c,transparent 70%),#04170a"><img src="assets/img/fc/10.jpg" alt="AI processor chip" loading="lazy" decoding="async" draggable="false"></span><div class="fc-pn"><span class="fc-n">10</span><svg class="fc-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg><div class="fc-tx"><h3>AI Consulting, Systems &amp; Governance</h3><p>Strategy for where AI actually pays off, custom agents and automations built into how you already work, and the policies, guardrails and review loops that keep it all safe, private and on-brand.</p></div></div></article></div>
   </div>
   <div class="wrap">
       <div class="rules" id="rules">
@@ -1241,20 +1363,19 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
   <div class="wrap">
     <p class="v-kick">Founder's note</p>
     <h2 class="v-h reveal">My vision behind <span class="hand v-z">Zarivaa AI</span></h2>
-    <div class="v-card" id="vCard">
-      <span class="v-idx" id="vIdx" aria-hidden="true">01</span>
-      <div class="v-body">
-        <div class="v-stack" id="vStack" aria-live="polite"><figure class="v-sl on" data-i="0"><blockquote>I never wanted to build just another agency. I wanted to change how <em>founders and businesses</em> present themselves to the world.</blockquote><p class="v-sub">AI, technology, creativity and intelligent systems can free founders to focus on innovation, leadership and growth.</p></figure><figure class="v-sl" data-i="1"><blockquote><em>Founders deserve recognition,</em> not just their businesses.</blockquote><p class="v-sub">Personal branding isn't about fame; it's about building an audience that understands who you are and why your work matters.</p></figure><figure class="v-sl" data-i="2"><blockquote>Founders should not have to choose between a successful business and an identity of their own. <em>They deserve both.</em></blockquote><p class="v-sub">Zarivaa aims to bring identity, strategy, creativity, technology and business expansion together.</p></figure><figure class="v-sl" data-i="3"><blockquote>We're not here just to build brands. We're here to help the people behind them <em>become impossible to overlook.</em></blockquote><p class="v-sub">That's the promise.</p></figure></div>
-        <div class="v-by">
-          <span class="v-av"><img src="assets/img/icon.png" alt="" draggable="false"></span>
-          <div><p class="v-name">Kamesh Malhotra</p><p class="v-role">Founder<span>/</span><b>Zarivaa AI</b></p></div>
-        </div>
+    <article class="v-note">
+      <span class="v-q" aria-hidden="true">&ldquo;</span>
+      <div class="v-letter">
+        <p class="v-lead">I never wanted to build just another agency. I wanted to change how <em>founders and businesses</em> present themselves to the world. <em>Founders deserve recognition, not just their businesses.</em></p>
+        <p>Personal branding isn't about fame; it's about building an audience that understands who you are and why your work matters. AI, technology, creativity and intelligent systems can free founders to focus on innovation, leadership and growth.</p>
+        <p>Zarivaa aims to bring identity, strategy, creativity, technology and business expansion together. Founders should not have to choose between building a successful business and building an identity of their own. <em>They deserve both.</em></p>
+        <p>We're not here just to build brands. We're here to help the people behind them <em>become impossible to overlook.</em></p>
       </div>
-    </div>
-    <div class="v-nav">
-      <div class="v-lines"><button type="button" class="v-ln on" data-go="0" aria-label="Go to note 1"><span></span></button><button type="button" class="v-ln" data-go="1" aria-label="Go to note 2"><span></span></button><button type="button" class="v-ln" data-go="2" aria-label="Go to note 3"><span></span></button><button type="button" class="v-ln" data-go="3" aria-label="Go to note 4"><span></span></button><em id="vCnt">01 / 04</em></div>
-      <div class="v-arrows"><button type="button" id="vPrev" aria-label="Previous">&#8592;</button><button type="button" id="vNext" aria-label="Next">&#8594;</button></div>
-    </div>
+      <div class="v-by">
+        <span class="v-av"><img src="assets/img/icon.png" alt="" draggable="false"></span>
+        <div><p class="v-name">Kamesh Malhotra</p><p class="v-role">Founder<span>/</span><b>Zarivaa AI</b></p></div>
+      </div>
+    </article>
     <a class="v-ps hand" href="#apply">p.s. let's talk &mdash; the form is at the end &darr;</a>
   </div>
 </section>
@@ -1317,10 +1438,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     <p class="reveal">We want to document that journey openly: the decisions we make, the strategies we test, the content we create, the community we build and the systems we put in place.</p>
     <div class="gallery">
       <figure class="reveal" data-bg="assets/img/doc-1.webp"><img src="assets/img/doc-1.webp" alt="Marble statue of a thinker with an open head showing a brain" loading="lazy" decoding="async"><figcaption><span>Decisions</span><span>Made</span></figcaption></figure>
-      <figure class="reveal" data-bg="assets/img/doc-2.webp?v=2"><img src="assets/img/doc-2.webp?v=2" alt="Two chess pieces topped with human heads on a red and black board" loading="lazy" decoding="async"><figcaption><span>Strategies</span><span>Tested</span></figcaption></figure>
-      <figure class="reveal" data-bg="assets/img/doc-3.webp?v=2"><img src="assets/img/doc-3.webp?v=2" alt="Poster: Baad mein? A man scratching his head, thinking" loading="lazy" decoding="async"><figcaption><span>Content</span><span>Created</span></figcaption></figure>
-      <figure class="reveal" data-bg="assets/img/doc-4.webp"><img src="assets/img/doc-4.webp" alt="Two men talking against an orange background" loading="lazy" decoding="async"><figcaption><span>Community</span><span>Built</span></figcaption></figure>
-      <figure class="reveal" data-bg="assets/img/doc-5.webp"><img src="assets/img/doc-5.webp" alt="A hand holding a circuit chip wired to scattered data panels" loading="lazy" decoding="async"><figcaption><span>Systems</span><span>In place</span></figcaption></figure>
+      <figure class="reveal gph" style="--op:70% 55%"><img src="assets/img/doc-strategy.webp" alt="A red queen chess piece on a chessboard with social media icons" loading="lazy" decoding="async"><figcaption><span>Strategies</span><span>Tested</span></figcaption></figure>
+      <figure class="reveal gph" style="--op:50% 24%"><img src="assets/img/doc-content.webp" alt="A person holding a newspaper that reads Coming Soon" loading="lazy" decoding="async"><figcaption><span>Content</span><span>Created</span></figcaption></figure>
+      <figure class="reveal gph" style="--op:50% 50%"><img src="assets/img/doc-community.png" alt="Silhouettes of five people sitting in chairs against lime green windows" loading="lazy" decoding="async"><figcaption><span>Community</span><span>Built</span></figcaption></figure>
+      <figure class="reveal gph" style="--op:50% 45%"><img src="assets/img/doc-5.webp" alt="A hand holding a circuit chip wired to scattered data panels" loading="lazy" decoding="async"><figcaption><span>Systems</span><span>In place</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1336,10 +1457,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       <h2 class="reveal">Founders who took<br><span class="sage">their one life seriously.</span></h2>
       <p class="reveal">A space for founders who took their ambitions seriously, built businesses, created value and chose to make their mark. We'll share genuine founder stories, their journeys, challenges, achievements, experiences and testimonials.</p>
       <div class="slots reveal">
-        <div><img src="assets/img/story-1.webp" alt="Portrait for story one" loading="lazy" decoding="async"><small>Story 01</small><span>Journeys</span></div>
-        <div><img src="assets/img/story-2.webp" alt="Portrait for story two" loading="lazy" decoding="async"><small>Story 02</small><span>Challenges</span></div>
-        <div><img src="assets/img/story-3.webp" alt="Portrait for story three" loading="lazy" decoding="async"><small>Story 03</small><span>Achievements</span></div>
-        <div class="you"><img src="assets/img/story-4.webp" alt="Portrait for the next story" loading="lazy" decoding="async"><small>Next story</small><span>Yours</span></div>
+        <div><small>Story 01</small><span>Journeys</span></div>
+        <div><small>Story 02</small><span>Challenges</span></div>
+        <div><small>Story 03</small><span>Achievements</span></div>
+        <div class="you"><small>Next story</small><span>Yours</span></div>
       </div>
       <div class="yours reveal">
         <div><h3>You're on this list</h3><small>Next founder story</small><a href="#apply">Start your story →</a></div>
@@ -3323,16 +3444,285 @@ document.querySelectorAll('#vision .page').forEach(pg => {
     cur = n; sl[cur].classList.add('on'); ln[cur].classList.add('on');
     idx.textContent = pad(cur + 1); cnt.textContent = pad(cur + 1) + ' / ' + pad(sl.length);
   }
-  document.getElementById('vPrev').onclick = () => go(cur - 1);
-  document.getElementById('vNext').onclick = () => go(cur + 1);
-  ln.forEach(b => b.onclick = () => go(+b.dataset.go));
+  const sec = document.getElementById('vision');
+  const span = () => sec.offsetHeight - innerHeight;
+  const goTo = n => { n = (n + sl.length) % sl.length; scrollTo({ top: sec.offsetTop + span() * (n + .5) / sl.length, behavior: 'smooth' }); };
+  const onScroll = () => {
+    const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = Math.min(.999, Math.max(0, -r.top / span()));
+    go(Math.floor(p * sl.length));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  document.getElementById('vPrev').onclick = () => goTo(cur - 1);
+  document.getElementById('vNext').onclick = () => goTo(cur + 1);
+  ln.forEach(b => b.onclick = () => goTo(+b.dataset.go));
   let x0 = null;
   card.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-  card.addEventListener('touchend', e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); });
+  card.addEventListener('touchend', e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) goTo(cur + (d < 0 ? 1 : -1)); });
   addEventListener('keydown', e => {
     const r = card.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'ArrowRight') goTo(cur + 1); else if (e.key === 'ArrowLeft') goTo(cur - 1);
   });
+})();
+</script>
+<script>
+(() => {
+  const els = [...document.querySelectorAll('.fc')]; if (!els.length) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.style.transitionDelay = (els.indexOf(el) % 3) * 90 + 'ms'; el.classList.add('in'); io.unobserve(el); } }), { threshold: .12 });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 5000);
+})();
+</script>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('.fc-grid .fc')]; if (!cards.length) return;
+  const md = document.createElement('div'); md.className = 'fc-md'; md.setAttribute('role', 'dialog'); md.setAttribute('aria-modal', 'true');
+  document.body.appendChild(md);
+  let last = null;
+  const close = () => { md.classList.remove('open'); document.documentElement.style.overflow = ''; last && last.focus({ preventScroll: true }); };
+  const open = c => {
+    last = c;
+    const ch = c.dataset.chips.split('|').map(t => '<span>' + t.replace(/&/g, '&amp;') + '</span>').join('');
+    md.innerHTML = '<article class="' + c.className.replace(/in|fc-wide/g, '') + '">' +
+      '<button class="fc-x" aria-label="Close">&times;</button>' +
+      '<span class="fc-art" style="' + c.querySelector('.fc-art').getAttribute('style') + '">' + c.querySelector('.fc-art').innerHTML + '</span>' +
+      '<div class="fc-pn"><span class="fc-n">' + c.querySelector('.fc-n').textContent + '</span><div class="fc-tx">' + c.querySelector('.fc-tx').innerHTML +
+      '<div class="fc-ch">' + ch + '</div><a class="fc-go" href="#apply">Apply to work with Zarivaa &rarr;</a></div></div></article>';
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => { md.classList.add('open'); md.querySelector('.fc-x').focus({ preventScroll: true }); });
+  };
+  cards.forEach(c => { c.addEventListener('click', () => open(c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } }); });
+  md.addEventListener('click', e => { if (e.target === md || e.target.closest('.fc-x') || e.target.closest('.fc-go')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && md.classList.contains('open')) close(); });
+})();
+</script>
+<script>
+/* read-aloud: a Listen button on each content section (Web Speech API) */
+(() => {
+  const synth = window.speechSynthesis; if (!synth || !window.SpeechSynthesisUtterance) return;
+  const IDS = ['hero','play','branding','audience','one-life','roadmap','vision','different','ours','journey','stories','faq'];
+  let voice = null, active = null, token = 0, current = null, endCb = null;
+  const pick = () => { const v = synth.getVoices().filter(x => /^en/i.test(x.lang)); voice = v.find(x => /natural|online|google/i.test(x.name) && /en-(IN|US|GB)/i.test(x.lang)) || v.find(x => /en-(IN|GB|US)/i.test(x.lang)) || v[0] || null; };
+  pick(); synth.onvoiceschanged = pick;
+  const visible = el => { if (el.closest('[aria-hidden="true"],script,style,button,form,.num,.tts')) return false; const r = el.getClientRects(); const cs = getComputedStyle(el); return r.length && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+  const collect = sec => {
+    const seen = new Set(), out = [];
+    sec.querySelectorAll('h1,h2,h3,h4,h5,p,li,blockquote,figcaption,.eyebrow').forEach(el => {
+      if (!visible(el)) return;
+      if (el.querySelector('h1,h2,h3,h4,h5,p,li,blockquote')) return;
+      const t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').replace(/[“”]/g, '"').trim();
+      if (t.length < 3 || seen.has(t)) return; seen.add(t); out.push({ el, t });
+    });
+    return out;
+  };
+  const stop = () => { token++; synth.cancel(); if (endCb) { const f = endCb; endCb = null; f(); } if (current) current.classList.remove('tts-now'); current = null; if (active) { active.classList.remove('on'); active.querySelector('.t').textContent = 'Listen'; active.setAttribute('aria-pressed', 'false'); } active = null; };
+  const play = (btn, sec, opts = {}) => {
+    stop(); endCb = opts.onEnd || null; const items = collect(sec); if (!items.length) { if (endCb) { const f = endCb; endCb = null; f(); } return; }
+    active = btn; btn.classList.add('on'); btn.querySelector('.t').textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true');
+    const my = ++token; let i = 0;
+    const next = () => {
+      if (my !== token) return;
+      if (current) current.classList.remove('tts-now');
+      if (i >= items.length) { stop(); return; }
+      const { el, t } = items[i++]; current = el; el.classList.add('tts-now');
+      const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 40) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const u = new SpeechSynthesisUtterance(t); if (voice) { u.voice = voice; u.lang = voice.lang; } u.rate = opts.rate || 1.1; u.pitch = opts.pitch || 1;
+      u.onend = () => setTimeout(next, 140); u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') setTimeout(next, 50); };
+      synth.speak(u);
+    };
+    next();
+  };
+  IDS.forEach(id => {
+    const sec = document.getElementById(id); if (!sec) return;
+    if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tts'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Listen to this section');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Listen</span>';
+    b.addEventListener('click', () => (active === b ? stop() : play(b, sec)));
+    if (id === 'hero') b.style.display = 'none';
+    sec.prepend(b);
+  });
+  window.__readSection = (sec, o) => { const b = sec.querySelector(':scope > .tts'); if (!b) return false; play(b, sec, o || {}); return true; };
+  window.__readStop = stop; window.__readActive = () => !!active;
+  addEventListener('pagehide', () => synth.cancel());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+})();
+</script>
+<div id="zm" aria-hidden="true"><div class="zm-s"><svg id="zmSvg" viewBox="0 0 80 100" data-mood="normal">
+<g id="zmLegL"><rect x="26" y="82" width="11" height="14" rx="5.5" fill="#79D900" stroke="#0b140b" stroke-width="2.6"/></g>
+<g id="zmLegR"><rect x="43" y="82" width="11" height="14" rx="5.5" fill="#79D900" stroke="#0b140b" stroke-width="2.6"/></g>
+<g class="zm-old"><path d="M40 30C14 30 10 62 14 78C17 91 63 91 66 78C70 62 66 30 40 30Z" fill="#79D900" stroke="#0b140b" stroke-width="3"/>
+<ellipse cx="40" cy="74" rx="15" ry="10" fill="#c6f432" opacity=".75"/>
+<path d="M40 31Q37 22 44 16" fill="none" stroke="#0b140b" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="45" cy="13.5" r="5.5" fill="#ff9100" stroke="#0b140b" stroke-width="2.6"/>
+<circle cx="22" cy="62" r="4.5" fill="#ff9100" opacity=".5"/><circle cx="58" cy="62" r="4.5" fill="#ff9100" opacity=".5"/>
+<g class="e-n blink"><ellipse cx="30" cy="52" rx="5" ry="6.5" fill="#0b140b"/><ellipse cx="50" cy="52" rx="5" ry="6.5" fill="#0b140b"/><circle cx="31.7" cy="49.5" r="1.8" fill="#fff"/><circle cx="51.7" cy="49.5" r="1.8" fill="#fff"/></g>
+<g class="e-h" fill="none" stroke="#0b140b" stroke-width="3.2" stroke-linecap="round"><path d="M24.5 54Q30 45 35.5 54"/><path d="M44.5 54Q50 45 55.5 54"/></g>
+<g class="e-w"><ellipse cx="29.5" cy="51" rx="6.5" ry="8" fill="#0b140b"/><ellipse cx="50.5" cy="51" rx="6.5" ry="8" fill="#0b140b"/><circle cx="31.5" cy="47.5" r="2.6" fill="#fff"/><circle cx="52.5" cy="47.5" r="2.6" fill="#fff"/><circle cx="28" cy="54" r="1.2" fill="#fff"/><circle cx="49" cy="54" r="1.2" fill="#fff"/></g>
+<g class="e-k"><ellipse cx="30" cy="52" rx="5" ry="6.5" fill="#0b140b"/><circle cx="31.7" cy="49.5" r="1.8" fill="#fff"/><path d="M44.5 54Q50 45 55.5 54" fill="none" stroke="#0b140b" stroke-width="3.2" stroke-linecap="round"/></g>
+<path class="m-s" d="M34 63Q40 70 46 63" fill="none" stroke="#0b140b" stroke-width="2.8" stroke-linecap="round"/>
+<g class="m-o"><path d="M33 62Q40 79 47 62Z" fill="#8a2b1b" stroke="#0b140b" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="40" cy="70.5" rx="4" ry="2.6" fill="#ff8aa0"/></g>
+<ellipse class="m-w" cx="40" cy="67" rx="4.2" ry="5.2" fill="#8a2b1b" stroke="#0b140b" stroke-width="2.4"/>
+</g><path id="zmALo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/><path id="zmARo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/>
+<path id="zmALi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/><path id="zmARi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/>
+</svg><span class="zm-host" id="zmHost"></span></div><div class="zm-b" id="zmB"></div></div>
+<script>
+/* Zari: a small mascot that jumps over headings and cards, hangs on section numbers and talks */
+(() => {
+  if (!window.gsap) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zm = document.getElementById('zm'), inner = zm.querySelector('.zm-s'), svg = document.getElementById('zmSvg'), bub = document.getElementById('zmB');
+  const A = { Lo: zmALo, Li: zmALi, Ro: zmARo, Ri: zmARi };
+  const POSE = {
+    stand: ['M16 60Q8 66 10 75', 'M64 60Q72 66 70 75'],
+    hang:  ['M17 52Q5 28 24 7', 'M63 52Q75 28 56 7'],
+    jump:  ['M16 58Q3 46 8 28', 'M64 58Q77 46 72 28']
+  };
+  const setPose = k => { const [l, r] = POSE[k]; A.Lo.setAttribute('d', l); A.Li.setAttribute('d', l); A.Ro.setAttribute('d', r); A.Ri.setAttribute('d', r); };
+  const BOTMOOD = { normal: 'idle', happy: 'happy', wow: 'surprised', wink: 'playful', talk: 'excited' };
+  let bot = null, want = 'idle';
+  const mood = m => { svg.setAttribute('data-mood', m === 'talk' ? 'happy' : m); want = BOTMOOD[m] || 'idle'; if (bot && bot.animation !== want) bot.play(want); };
+  import('./assets/js/zari-bot.mjs?v=1').then(mod => { bot = mod.createAvatar(document.getElementById('zmHost'), { animation: want, autoplay: true, size: '100%' }); zm.classList.add('zm-bot'); }).catch(() => {});
+  const SEL = '.num, .hero h1, section h2, .fc, .rm-card, .wall .card, .slots > div, .dz .row';
+  const vh = () => innerHeight, vw = () => innerWidth;
+  const txt = el => (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+  const short = (t, n) => t.length > n ? t.slice(0, n - 1).trim() + '…' : t;
+  const hash = el => { let h = 0; const t = txt(el) + el.tagName; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return Math.abs(h) % 100 / 100; };
+  const kindOf = el => el.classList.contains('num') ? 'hang' : /^H[12]$/.test(el.tagName) ? 'head' : 'card';
+  const SZ = () => ({ w: zm.offsetWidth, h: zm.offsetHeight });
+  const anchor = (el, kind) => {
+    const r = el.getBoundingClientRect(), { w, h } = SZ(), u = hash(el);
+    if (kind === 'hang') { const fs = parseFloat(getComputedStyle(el).fontSize) || 60; return { x: r.left + fs * .62, y: r.top + fs * .1, r }; }
+    const span = Math.max(0, Math.min(r.width, 700) - w * 1.6);
+    return { x: r.left + w * .8 + span * (kind === 'head' ? u * .5 : .15 + u * .7), y: r.top + 2, r };
+  };
+  const place = (kind, x, y) => { const { w, h } = SZ(); return kind === 'hang' ? [x - w / 2, y - h * (bot ? .2 : .06)] : [x - w / 2, y - h * (bot ? .955 : .975)]; };
+  const valid = (el, kind) => {
+    if (!el.isConnected || el.closest('.hdr,#zm,.tts')) return false;
+    const r = el.getBoundingClientRect(), { h } = SZ(); if (!r.width || !r.height) return false;
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity < .2) return false;
+    if (kind === 'hang') return r.top > 90 && r.top < vh() - h - 50;
+    return r.top > 90 + h && r.top < vh() - 70 && r.left < vw() - 30 && r.right > 30;
+  };
+  const say = (el, kind) => {
+    const t = el.tagName === 'H1' ? 'Zarivaa AI' : short(txt(el.querySelector('h3,h4,h5,h2,strong') || el), 26).replace(/[.!?…]+$/, ''), pick = a => a[Math.floor(Math.random() * a.length)];
+    if (kind === 'hang') return pick(['Hanging on to ' + txt(el) + '!', 'Wheee! Section ' + txt(el) + '!', "Don't let go!"]);
+    if (kind === 'head') return pick(['Section: ' + t, 'Welcome to ' + t + '!', 'This is "' + t + '"!', 'You are in: ' + t]);
+    return pick(['Hop! ' + t + '!', 'Click me and I will read this section!', 'Over the cards I go!', 'Psst, tap me to hear this section!']);
+  };
+  let reading = false, readMood = null, cur = null, curKind = null, flying = false, lastKind = null, timer = null, sway = null, bubT = null, started = false;
+  const pos = { x: -200, y: -200 };
+  const apply = (x, y) => { pos.x = x; pos.y = y; gsap.set(zm, { x, y }); bub.classList.toggle('flip', x > vw() - 230); };
+  const speak = (t, ms = 3200) => { bub.textContent = t; bub.classList.add('show'); clearTimeout(bubT); bubT = setTimeout(() => bub.classList.remove('show'), ms); };
+  const secName = sec => { const h = sec && sec.querySelector('h2'); return h ? short(txt(h), 34).replace(/[.!?…]+$/, '') : 'this section'; };
+  const secInView = () => { let best = null, bs = 0; document.querySelectorAll('section').forEach(sc => { const r = sc.getBoundingClientRect(), o = Math.min(r.bottom, vh()) - Math.max(r.top, 0); if (o > bs && sc.querySelector(':scope > .tts')) { bs = o; best = sc; } }); return best; };
+  const stopReading = () => { reading = false; clearInterval(readMood); };
+  const pickPerch = () => {
+    const all = [...document.querySelectorAll(SEL)].map(el => ({ el, kind: kindOf(el) })).filter(o => o.el !== cur && valid(o.el, o.kind));
+    if (!all.length) return null;
+    const pref = all.filter(o => o.kind !== lastKind); const pool = pref.length ? pref : all;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const land = (el, kind) => {
+    cur = el; curKind = kind; lastKind = kind; flying = false;
+    gsap.killTweensOf(inner); if (sway) sway.kill();
+    setPose(kind === 'hang' ? 'hang' : 'stand');
+    const m = kind === 'hang' ? 'wow' : ['happy', 'wink', 'happy', 'normal'][Math.floor(Math.random() * 4)]; mood(m);
+    inner.style.transformOrigin = kind === 'hang' ? (bot ? '50% 20%' : '50% 6%') : (bot ? '50% 95%' : '50% 97%');
+    gsap.set(inner, { rotation: 0, scaleX: 1.2, scaleY: .78 });
+    gsap.to(inner, { scaleX: 1, scaleY: 1, duration: .6, ease: 'elastic.out(1,.4)' });
+    if (kind === 'hang') sway = gsap.to(inner, { rotation: 7, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -7 } });
+    else sway = gsap.to(inner, { y: -3, duration: .7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: .5 });
+    if (reading) speak('Reading ' + secName(el.closest('section')) + '…', 600000); else speak(say(el, kind));
+    clearTimeout(timer); if (!reading) timer = setTimeout(hop, 5200 + Math.random() * 3500);
+  };
+  const hop = () => {
+    clearTimeout(timer); if (flying || document.hidden) { timer = setTimeout(hop, 1500); return; }
+    const t = pickPerch(); if (!t) { timer = setTimeout(hop, 1500); return; }
+    jumpTo(t.el, t.kind);
+  };
+  const jumpTo = (el, kind) => {
+    flying = true; if (sway) sway.kill(); gsap.killTweensOf(inner);
+    const sx0 = pos.x, sy0 = pos.y; inner.style.transformOrigin = bot ? '50% 95%' : '50% 97%';
+    const phrases = ['Wheee!', 'Boing!', 'Yay!', 'Hup!', 'Woohoo!']; speak(phrases[Math.floor(Math.random() * phrases.length)], 900);
+    setPose('jump'); mood(Math.random() < .5 ? 'wow' : 'happy');
+    const a0 = anchor(el, kind), [tx0, ty0] = place(kind, a0.x, a0.y), dist = Math.hypot(tx0 - sx0, ty0 - sy0), lift = Math.max(70, Math.min(230, dist * .38)), spin = dist > 420 && Math.random() < .6;
+    const pr = { t: 0 };
+    const tl = gsap.timeline({ onComplete: () => land(el, kind) });
+    tl.set(inner, { rotation: 0 }, 0)
+      .to(inner, { scaleX: 1.2, scaleY: .78, duration: .13, ease: 'power1.out' })
+      .to(inner, { scaleX: .88, scaleY: 1.14, duration: .12, ease: 'power1.out' })
+      .to(pr, { t: 1, duration: Math.max(.55, Math.min(1.05, dist / 700)), ease: 'none', onUpdate: () => {
+        if (!el.isConnected) return;
+        const a = anchor(el, kind), [tx, ty] = place(kind, a.x, a.y), t = pr.t;
+        apply(sx0 + (tx - sx0) * t, sy0 + (ty - sy0) * t - 4 * lift * t * (1 - t));
+        if (spin) gsap.set(inner, { rotation: 360 * t });
+      } }, '<');
+  };
+  const follow = () => {
+    if (cur && !flying) {
+      if (!valid(cur, curKind)) { hop(); }
+      else { const a = anchor(cur, curKind), [x, y] = place(curKind, a.x, a.y); apply(x, y); }
+    }
+    requestAnimationFrame(follow);
+  };
+  const start = () => {
+    if (started) return; started = true;
+    const t = pickPerch(); if (!t) { started = false; setTimeout(start, 1500); return; }
+    apply(Math.min(vw() - 80, Math.max(20, vw() * .5)), -120); gsap.set(zm, { opacity: 1 });
+    jumpTo(t.el, t.kind); requestAnimationFrame(follow);
+  };
+  /* drag Zari with the cursor or a finger */
+  let dr = null, moved = false;
+  inner.addEventListener('pointerdown', e => {
+    dr = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false }; moved = false;
+    try { inner.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  inner.addEventListener('pointermove', e => {
+    if (!dr || e.pointerId !== dr.id) return;
+    if (!dr.on) {
+      if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) return;
+      dr.on = true; moved = true; flying = true; cur = null; clearTimeout(timer); if (sway) sway.kill(); gsap.killTweensOf(inner); gsap.killTweensOf(zm);
+      zm.classList.add('drag'); inner.style.transformOrigin = bot ? '50% 20%' : '50% 6%'; gsap.set(inner, { scaleX: 1, scaleY: 1, rotation: 0 });
+      setPose('jump'); mood('wow'); speak(['Wheee!', "Whoa, I'm flying!", 'Put me somewhere nice!'][Math.floor(Math.random() * 3)], 1400);
+      gsap.to(inner, { rotation: 6, duration: .45, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -6 } });
+    }
+    const { w, h } = SZ(); apply(e.clientX - w / 2, e.clientY - h * .12);
+  });
+  const endDrag = e => {
+    if (!dr || e.pointerId !== dr.id) return;
+    const was = dr.on; dr = null; try { inner.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (!was) return;
+    zm.classList.remove('drag'); gsap.killTweensOf(inner); inner.style.transformOrigin = bot ? '50% 95%' : '50% 97%';
+    gsap.set(inner, { rotation: 0 }); setPose('stand'); mood('happy'); flying = false;
+    const { w, h } = SZ(), x = Math.max(4, Math.min(vw() - w - 4, pos.x)), y0 = Math.max(0, Math.min(vh() - h - 4, pos.y)), y1 = Math.min(vh() - h - 4, y0 + 0);
+    gsap.fromTo(inner, { scaleY: .78, scaleX: 1.2 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.4)' });
+    apply(x, y1); speak(reading ? 'Still reading!' : 'Thanks! Put me down gently!', 2400);
+    sway = gsap.to(inner, { y: -3, duration: .7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: .5 });
+    clearTimeout(timer); timer = setTimeout(hop, 4200);
+  };
+  inner.addEventListener('pointerup', endDrag); inner.addEventListener('pointercancel', endDrag);
+  inner.addEventListener('click', () => {
+    if (moved) { moved = false; return; }
+    if (reading) { window.__readStop && window.__readStop(); return; }
+    const sec = (cur && cur.closest('section')) || secInView();
+    if (sec && window.__readSection && sec.querySelector(':scope > .tts')) {
+      reading = true; clearTimeout(timer); const name = secName(sec);
+      speak('Reading ' + name + '…', 600000); mood('talk');
+      gsap.fromTo(inner, { scaleY: .8, scaleX: 1.18 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.35)' });
+      window.__readSection(sec, { pitch: 1.7, rate: 1.2, onEnd: () => { stopReading(); mood('happy'); speak('All done! Tap me again anytime.', 2600); clearTimeout(timer); timer = setTimeout(hop, 3500); } });
+      return;
+    }
+    const lines = ["Hi, I'm Zari!", 'Boing!', 'Tickle tickle!', 'Scroll on, founder!'], t = lines[Math.floor(Math.random() * lines.length)];
+    mood('happy'); speak(t, 2400);
+    gsap.fromTo(inner, { scaleY: .8, scaleX: 1.18 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.35)' });
+    const sy = window.speechSynthesis; if (sy && window.SpeechSynthesisUtterance) { sy.cancel(); const u = new SpeechSynthesisUtterance(t); u.pitch = 1.7; u.rate = 1.15; sy.speak(u); }
+    clearTimeout(timer); timer = setTimeout(hop, 2600);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && started && !flying) { clearTimeout(timer); timer = setTimeout(hop, 600); } });
+  setPose('stand');
+  if (reduce) return;
+  const go = () => setTimeout(start, 1800);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 </script>
 </body>
