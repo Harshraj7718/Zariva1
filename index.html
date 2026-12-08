@@ -130,16 +130,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chap{position:relative;padding:clamp(72px,10vw,140px) 0;overflow-x:clip}
 .chap.light{background:var(--cream);color:var(--ink)}
 .chap .grid{display:grid;grid-template-columns:minmax(120px,1fr) 2.6fr;gap:clamp(20px,4vw,64px)}
-.num{--n-fill:#0b0b0b;--n-edge:rgba(241,241,233,.5);--n-in:rgba(241,241,233,.22);--n-ink:var(--cream);position:sticky;top:110px;align-self:start;width:clamp(104px,10.5vw,150px);aspect-ratio:200/230;display:grid;place-items:center;user-select:none}
-.num svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.num .sh-o{fill:none;stroke:var(--n-edge);stroke-width:1.6}
-.num .sh-i{fill:var(--n-fill);stroke:var(--n-in);stroke-width:1.2}
-.num .sh-r{fill:none;stroke:rgba(214,170,60,.45);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:shRing 2.6s ease-out infinite}
-.num .sh-d{fill:url(#shGold);stroke:rgba(120,80,10,.6);stroke-width:1}
-.num span{position:relative;z-index:1;font-size:clamp(38px,4.3vw,62px);font-weight:500;letter-spacing:-.03em;line-height:1;margin-top:-9%;color:var(--n-ink)}
-.light .num{--n-fill:#dcdcd5;--n-edge:#8c8c87;--n-in:#a9a9a3;--n-ink:var(--ink)}
-@keyframes shRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-@media (prefers-reduced-motion:reduce){.num .sh-r{animation:none}}
+.num{position:sticky;top:110px;align-self:start;font-size:clamp(48px,6vw,84px);font-weight:500;letter-spacing:-.04em;line-height:.9;color:var(--sage);user-select:none}
+.light .num{color:var(--ink)}
 .chap h2{font-size:clamp(32px,4.4vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.02}
 .chap h2 + p{margin-top:22px;max-width:56ch;color:var(--muted-d);font-size:clamp(15px,1.25vw,18px)}
 .light h2 + p{color:var(--muted-l)}
@@ -271,16 +263,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .viz .scan{fill:rgba(121,217,0,.35);filter:blur(3px)}
 .viz .aud rect{fill:rgba(241,241,233,.06);stroke:rgba(241,241,233,.2)}
 .viz .aud path{fill:none;stroke:var(--lime);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-/* calligraphic line above the marquee bar: words write on, one by one, as you scroll */
-.plan{position:relative;height:170vh}
-.plan-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--gutter);text-align:center}
-.plan-line{max-width:19em;margin:0 auto;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:clamp(26px,3.7vw,54px);line-height:1.3;color:var(--cream);text-shadow:0 0 22px rgba(121,217,0,.22)}
-.pw{display:inline-block;opacity:0;will-change:clip-path,opacity,transform}
-.plan-line .pw-logo{display:block;width:max-content;margin:.2em auto 0}
-.pw-logo img{display:block;height:1.9em;width:auto;filter:drop-shadow(0 0 14px rgba(121,217,0,.45))}
-.plan-fl{display:block;margin:14px auto 0;width:min(34vw,320px);height:16px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;overflow:visible}
-.plan-fl path{stroke-dasharray:1;stroke-dashoffset:1}
-@media (prefers-reduced-motion:reduce){.plan{height:auto}.plan-stick{position:static;height:auto;padding:48px var(--gutter)}.pw{opacity:1}.plan-fl path{stroke-dashoffset:0}}
+/* 06: how Zarivaa is different */
+@media (min-width:761px){.dz-h{white-space:nowrap}}
+.dz{margin-top:clamp(34px,5vw,60px);border-top:1px solid var(--rule-d)}
+.dz-head,.dz-row{display:grid;grid-template-columns:clamp(96px,11vw,150px) minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(18px,3vw,44px)}
+.dz-head{padding:16px 0;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.dz-ho{color:var(--muted-d2)}
+.dz-hz{color:var(--lime)}
+.dz-row{padding:clamp(20px,2.4vw,30px) 0;border-top:1px solid var(--rule-d);align-items:start}
+.dz-k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-d);padding-top:.35em}
+.dz-row p{position:relative;margin:0;font-size:clamp(15px,1.3vw,19px);line-height:1.5}
+.dz-o{color:var(--muted-d2);padding-left:26px}
+.dz-o::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:rgba(241,241,233,.35);border-radius:2px;rotate:-45deg}
+.dz-o::after{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:rgba(241,241,233,.35);border-radius:2px;rotate:45deg}
+.dz-z{color:var(--cream);font-weight:500;padding:2px 0 2px 28px}
+.dz-z::before{content:"";position:absolute;left:0;top:.5em;width:15px;height:15px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(121,217,0,.14)}
+.dz-z::after{content:"";position:absolute;left:5px;top:.74em;width:4px;height:7px;border:solid #031503;border-width:0 2px 2px 0;rotate:40deg}
+.dz-row:hover .dz-z{color:#fff}
+.dz-cta{margin-top:clamp(28px,4vw,44px)}
+@media (max-width:760px){
+  .dz-head{display:none}
+  .dz-row{grid-template-columns:1fr;row-gap:10px}
+  .dz-k{padding-top:0;color:var(--lime)}
+  .dz-o::before,.dz-o::after,.dz-z::before,.dz-z::after{content:none}
+  .dz-o,.dz-z{padding-left:0}
+  .dz-o[data-l]::before,.dz-z[data-l]::before{content:attr(data-l);position:static;display:block;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;rotate:none;margin-bottom:3px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted-d2)}
+  .dz-z[data-l]::before{color:var(--lime)}
+}
+/* ---- dithered footer ---- */
 /* ---- dithered footer band ---- */
 .dfoot{--df-accent:var(--lime);position:relative;z-index:2;background:#000;color:var(--cream);overflow:hidden;border-top:1px solid rgba(241,241,233,.12)}
 .df-top{max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,96px) var(--gutter) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
@@ -308,6 +318,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .df-legal a,.df-legal button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;transition:color .25s}
 .df-legal a:hover,.df-legal button:hover{color:var(--lime)}
 .df-legal .df-r{display:flex;align-items:center;gap:18px}
+@media (max-width:860px){.df-top{grid-template-columns:1fr 1fr}.df-lead{grid-column:1/-1}}
+.df-top{position:relative}
+.df-stamp{position:absolute;right:clamp(14px,3vw,44px);bottom:clamp(14px,2.4vw,34px);width:clamp(96px,10.5vw,148px);aspect-ratio:1;color:var(--lime);rotate:12deg;opacity:.92;z-index:2}
+.df-stamp svg{width:100%;height:100%;animation:stampSpin 40s linear infinite;filter:drop-shadow(0 0 10px rgba(121,217,0,.35))}
+.df-stamp img{position:absolute;left:33%;top:33%;width:34%}
+@media (max-width:640px){.df-stamp{display:none}}
 .df-logo{display:inline-block;margin-bottom:22px}
 .df-logo img{height:34px;width:auto;display:block}
 .df-status{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px 18px;vertical-align:top;padding:7px 13px;border:1px solid rgba(241,241,233,.16);border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);transition:border-color .25s,color .25s}
@@ -324,75 +340,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .df-ico{width:16px;height:16px}
 .df-legal .df-r{flex-wrap:wrap}
 @media (max-width:640px){.df-l em{display:block;margin:6px 0 0;padding:0;border:0}.df-status{margin-left:0}}
-
-@media (max-width:860px){.df-top{grid-template-columns:1fr 1fr}.df-lead{grid-column:1/-1}}
-.df-band{pointer-events:auto}.df-mark{pointer-events:none}
-.df-top{position:relative}
-.df-stamp{position:absolute;right:clamp(14px,3vw,44px);bottom:clamp(14px,2.4vw,34px);width:clamp(96px,10.5vw,148px);aspect-ratio:1;color:var(--lime);rotate:12deg;opacity:.92;z-index:2}
-.df-stamp svg{width:100%;height:100%;animation:stampSpin 40s linear infinite;filter:drop-shadow(0 0 10px rgba(121,217,0,.35))}
-.df-stamp img{position:absolute;left:33%;top:33%;width:34%}
-@media (max-width:640px){.df-stamp{display:none}}
-@media (max-width:760px){.note .page{padding:34px 18px 56px 60px}.pg-sheet::before{left:46px}.pg-rings{left:-15px;width:42px}.note .page .note-h{font-size:clamp(38px,11vw,54px)}.note .page .stamp{display:none}}
-.note .page + .page{margin-top:clamp(56px,8vw,120px)}
-.pg-tape.tp5{left:clamp(40px,8vw,110px);top:-12px;rotate:-5deg}
-.pg-tape.tp6{right:clamp(30px,7vw,100px);top:-10px;rotate:6deg;background:repeating-linear-gradient(135deg,rgba(255,145,0,.7) 0 6px,rgba(255,200,120,.7) 6px 12px)}
-@media (min-width:761px){
-  .note .page.page-2{rotate:.7deg;padding-left:clamp(24px,10vw,132px)}
-  .page-2 .pg-sheet::before{left:calc(clamp(24px,10vw,132px) - 16px)}
-}
-.pg-city{width:min(82%,400px);rotate:-1deg;margin:clamp(14px,2vw,26px) auto clamp(18px,2.4vw,30px)}
-.pg-city img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 16px 14px rgba(30,50,10,.4))}
-.book br{display:none}
-.note .book .page{padding-top:clamp(30px,3.4vw,50px);padding-bottom:clamp(38px,4vw,58px)}
-.note .book .page p{line-height:1.78;margin-bottom:.55em}
-.note .book .page .note-h{font-size:clamp(36px,4.5vw,62px);margin-bottom:clamp(16px,2vw,26px)}
-.book .aside{margin:-4px 0 12px auto}
-.book .page-2 .aside{margin:-4px auto 12px 0}
-.note .book .sig{margin-top:clamp(16px,2vw,26px)}
-.note .book .ps{margin-top:clamp(12px,1.6vw,20px)}
-.note .book .pg-folio{margin-top:clamp(18px,2vw,28px)}
-@media (min-width:761px){
-  .note .book .page-1 .stamp{left:auto;right:clamp(50px,6vw,92px);bottom:clamp(44px,4.4vw,64px)}
-  .page-2 .pg-cut.c-lap{width:clamp(110px,13.5vw,186px);right:clamp(-120px,-6.4vw,-46px);bottom:clamp(-66px,-4.2vw,-34px)}
-  .book .pg-city{float:right;width:clamp(150px,17vw,236px);margin:6px 0 8px 16px;rotate:-2deg}
-  .book .pg-eyes:not(.pg-city){margin:10px auto 14px;width:min(74%,420px)}
-}
-.book{perspective:1800px}
-.book::after{transition:opacity .8s ease .55s}
-.book.pre::after{opacity:0}
-/* the two notebooks, joined as one open book */
-.book .aside{position:static;left:auto;top:auto;margin:-6px 0 22px auto;width:max-content;white-space:nowrap;rotate:-3deg}
-.book .aside svg{display:inline-block;margin:0 6px 0 0;rotate:0deg}
-@media (min-width:761px){
-  #vision.note .wrap{max-width:1400px}
-  .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;rotate:-.4deg}
-  .note .book .page,.note .book .page.page-2{rotate:0deg;margin-top:0}
-  .note .book .page + .page{margin-top:0}
-  .page-1 .pg-sheet{border-radius:14px 0 0 14px}
-  .page-2 .pg-sheet{border-radius:0 14px 14px 0}
-  .page-1 .pg-sheet::after{box-shadow:inset -26px 0 28px -20px rgba(30,40,10,.32),inset 0 0 0 1px rgba(0,0,0,.05)}
-  .page-2 .pg-sheet::after{box-shadow:inset 26px 0 28px -20px rgba(30,40,10,.32),inset 0 0 0 1px rgba(0,0,0,.05)}
-  .book .pg-rings{display:none}
-  .book::after{content:"";position:absolute;left:50%;top:18px;bottom:18px;width:46px;margin-left:-23px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='44'%3E%3Ccircle cx='32' cy='22' r='6' fill='%23233018' opacity='.55'/%3E%3Cpath d='M3 22c0-10 34-10 34 0' fill='none' stroke='%23596063' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M3 21c0-8 33-8 33-1' fill='none' stroke='%23e6ebee' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y 0 0/46px 44px}
-  .page-2 .pg-sheet::before{display:none}
-  .note .book .page.page-1{padding-left:clamp(24px,8.6vw,128px);padding-right:clamp(48px,5vw,76px)}
-  .page-1 .pg-sheet::before{left:calc(clamp(24px,8.6vw,128px) - 14px)}
-  .note .book .page.page-2{padding-left:clamp(56px,6vw,90px);padding-right:clamp(26px,4vw,64px)}
-  .page-2 .pg-cut.c-sip{width:clamp(96px,11vw,168px);right:clamp(-96px,-5vw,-30px);top:clamp(-96px,-6vw,-40px)}
-  .pg-tape.tp5{left:-34px;top:64px;rotate:88deg}
-  .note .book .page-2 .stamp{left:auto;right:clamp(24px,3vw,48px);bottom:clamp(160px,14vw,215px)}
-  .page-1 .pg-cut.c-gs{width:clamp(84px,7.4vw,112px);left:clamp(-34px,-1.6vw,-12px);top:46%}
-  .pg-tape.tp4{left:clamp(14px,2.4vw,34px);top:calc(46% - 10px)}
-  .pg-tape.tp6{right:clamp(30px,6vw,90px)}
-}
-@media (max-width:760px){
-  .book{display:block}
-  .note .page-2 .pg-cut.c-sip{width:25vw;right:-5vw;top:-20vw}
-  .page-2 .pg-tape.tp5{left:12vw}
-  .page-1 .pg-sheet{border-radius:14px 14px 0 0}
-  .page-2 .pg-sheet{border-radius:0 0 14px 14px}
-  .note .page + .page{margin-top:6px}
-}
+@media (max-width:760px){.note .page{padding:34px 18px 56px 60px}.pg-sheet::before{left:46px}.pg-rings{left:-15px;width:42px}.note .page .note-h{font-size:clamp(38px,11vw,54px)}.note .page .stamp{display:none}.pg-cut.c-gs{display:none}}
+.rm-cta{display:flex;justify-content:center;padding:clamp(8px,2vw,24px) var(--gutter) clamp(56px,7vw,100px)}
 /* ---- ticket deck ---- */
 .deck{margin-top:clamp(8px,2vw,24px)}
 .deck-wrap{margin-top:0;max-width:none;padding:0}
@@ -431,18 +380,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---- 05 horizontal roadmap timeline ---- */
 .rtl{--rc:var(--orange);--rm:rgba(11,20,11,.62);position:relative;height:200vw;width:100%;margin-top:clamp(40px,6vw,90px)}
 .rtl-stick{position:sticky;top:0;height:100vh;width:100%;padding-top:15vh;overflow:hidden}
-.rtl-slider{margin-right:2vw;display:flex;height:30vw;min-height:340px;width:240vw;align-items:center;gap:5vw;padding:0 5vw;will-change:transform}
-.rtl-img{height:100%;width:30vw;overflow:hidden;border-radius:1vw;flex:none;display:grid;place-items:center;background:#000;box-shadow:inset 0 0 0 1px rgba(121,217,0,.25)}
-.rtl-img img{width:74%;height:auto;object-fit:contain;display:block}
+.rtl-slider{margin-right:2vw;display:flex;height:min(62vh,40vw);min-height:360px;width:240vw;align-items:center;gap:5vw;padding:0 5vw;will-change:transform}
+.rtl-img{height:100%;width:30vw;flex:none;display:grid;place-items:center;background:none}
+.rtl-img img{width:88%;height:auto;object-fit:contain;display:block}
 .rtl-track{position:relative;height:100%;width:100%}
 .rtl-axis{position:absolute;left:0;top:49%;width:100%;display:flex;align-items:center}
 .rtl-pt{width:.8vw;height:.8vw;border-radius:50%;background:var(--rc);flex:none}
 .rtl-line{height:1px;width:0;background:var(--rc);border-radius:99px}
 .rtl-row{display:flex;height:50%;width:100%;align-items:center;justify-content:flex-start}
 .rtl-head{height:100%;width:20%;padding-top:2vw}
-.rtl-head h3{width:65%;font-size:3vw;line-height:.95;font-weight:600;letter-spacing:-.03em}
+.rtl-head h3{width:72%;font-size:clamp(24px,2.8vw,50px);line-height:.95;font-weight:600;letter-spacing:-.03em}
 .rtl-dn .rtl-head{width:34%}
-.rtl-sub p{font-size:1.65vw;line-height:1;color:var(--rm)}
+.rtl-sub p{font-size:clamp(13px,1.5vw,24px);line-height:1;color:var(--rm)}
 .rtl-its{display:flex;height:100%;width:100%;gap:15vw}
 .rtl-its-b{gap:20vw;margin-left:7vw}
 .rtl-it{position:relative;height:100%;width:30vw;padding:0 3vw;flex:none}
@@ -454,9 +403,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rtl-b .rtl-l{transform-origin:top}
 .rtl-t .rtl-tx{margin-top:-1vw}
 .rtl-b .rtl-tx{display:flex;height:100%;flex-direction:column;justify-content:flex-end}
-.rtl-tx h4{font-size:2.2vw;line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-bottom:1vw}
-.rtl-tx p{width:90%;font-size:1.4vw;line-height:1.2;color:var(--rm)}
-.rtl-mk{display:block;overflow:hidden}
+.rtl-tx h4{font-size:clamp(18px,2.1vw,38px);line-height:1.12;font-weight:600;letter-spacing:-.02em;margin-bottom:1vw}
+.rtl-tx p{width:100%;font-size:clamp(14px,1.35vw,23px);line-height:1.4;color:var(--rm)}
+.rtl-mk{display:block;overflow:hidden;padding:.06em 0 .22em;margin-bottom:-.22em}
 .rtl-mk>span{display:block}
 @media (max-width:600px){
   .rtl{height:400vh}
@@ -538,14 +487,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .note .page p,.note .page .aside{font-variant-ligatures:none}
 .note .page p{font-family:"Special Elite","Courier New",Courier,monospace;font-size:clamp(15px,1.42vw,18.5px);line-height:1.95;letter-spacing:.01em;text-align:left;hyphens:none;text-shadow:0 0 .6px rgba(42,29,12,.55)}
 .note .page .note-row>p:first-child::first-letter{font-family:"EB Garamond",Georgia,serif;font-size:4.6em;line-height:.78}
-.tww{display:inline-block;white-space:nowrap}
-.note .page p:not(.typed) .mark{background-image:none}
-.note .page p:not(.typed) .circ svg{opacity:0}
-.note .page .circ svg{transition:opacity .5s}
-.tw{opacity:0;position:relative}
-.tw.on{opacity:1}
-.tw.cur::after{content:"";position:absolute;left:100%;top:.12em;width:.5ch;height:1.05em;background:var(--pg-red);opacity:.85;animation:twBlink .8s steps(1) infinite}
-@keyframes twBlink{50%{opacity:0}}
 @media (max-width:760px){.pg-cut.c-gs{display:none}.pg-eyes{width:92%}}
 .pg-plate{margin:0 0 clamp(26px,3.6vw,46px);padding:clamp(10px,1.2vw,16px) clamp(10px,1.2vw,16px) clamp(8px,1vw,12px);background:#fff;box-shadow:0 10px 22px -8px rgba(30,50,10,.45),0 0 0 1px rgba(0,0,0,.06);rotate:-1.2deg;position:relative}
 .pg-fr{display:none}
@@ -657,14 +598,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .score .verdict{width:100%;font-size:14px;color:var(--muted-l);min-height:1.5em}
 
 /* 08 offer */
-/* 08: rotating dotted globe beside the offer */
 .offer-side{position:sticky;top:110px;align-self:start}
 .offer-side .num{position:static}
-.globe{margin-top:clamp(28px,4vw,48px);width:100%;max-width:340px}
-.globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
-.globe.grab canvas{cursor:grabbing}
-.globe figcaption{margin-top:12px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
-.globe.nodata{display:none}
 .offer-grid{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
 .offer-grid small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
 .offer-grid p{margin-top:6px;font-size:16px;color:var(--muted-d)}
@@ -730,32 +665,19 @@ html.zc .zc-off{opacity:0}
 
 /* small screens: no label under 11px, and every icon-sized control gets a 44px touch target without changing its look */
 @media (max-width:760px){
-  html :is(.stat span,.kpis span,.card .ph small,.diff .row small,.score span,.globe figcaption,.offer-grid small,.offer-list small,.app-top .eyebrow,.app-opt small,.app-hint,.app-sum small,.tpf-credit){font-size:11px}
+  html :is(.stat span,.kpis span,.card .ph small,.diff .row small,.score span,.offer-grid small,.app-top .eyebrow,.app-opt small,.app-hint,.app-sum small,.slots small){font-size:11px}
 }
 @media (pointer:coarse){
   .tpf-ib,.tpf-mail{position:relative}
   .tpf-ib::after,.tpf-mail::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 }
 
-/* permanent announcement bar: deep purple, pink FREE badge, sits above the header everywhere */
-:root{--bar-h:40px;--bar:var(--bar-h)}
+:root{--bar-h:0px;--bar:0px}
 html.bar-off{--bar:0px}
 html{scroll-padding-top:var(--bar)}
-.annc{position:fixed;inset:0 0 auto;z-index:56;height:var(--bar-h);display:flex;align-items:center;justify-content:center;gap:12px;padding:0 var(--gutter);background:#2B0A4E;color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,transform .5s var(--ease)}
-.annc:hover{background:#3A1167}
-html.bar-off .annc{transform:translateY(-100%)}
-.annc b{flex:none;background:#FF3EA5;color:#fff;border-radius:999px;padding:4px 11px;font-size:10px;letter-spacing:.14em}
-.annc span{overflow:hidden;text-overflow:ellipsis}
-.annc i{flex:none;font-style:normal;transition:transform .35s var(--ease)}
-.annc:hover i{transform:translateX(4px)}
 .hdr{top:var(--bar);transition:transform .5s var(--ease),background .4s,padding .4s,top .5s var(--ease)}
 .hdr.hide{transform:translateY(calc(-100% - var(--bar)))}
 .progress{top:var(--bar);transition:top .5s var(--ease)}
-@media (max-width:560px){
-  :root{--bar-h:34px}
-  .annc{gap:8px;font-size:11px;letter-spacing:.06em}
-  .annc b{padding:3px 8px;font-size:11px;letter-spacing:.06em}
-}
 
 /* hero: the promise is the headline */
 .hero h1{font-size:clamp(34px,5.6vw,88px);line-height:.98;letter-spacing:-.035em}
@@ -764,8 +686,6 @@ html.bar-off .annc{transform:translateY(-100%)}
 html.loading .hero-sub{animation-play-state:paused}
 
 /* roadmap */
-.rm-free{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:6px 16px 6px 6px;border-radius:999px;background:#2B0A4E;color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.rm-free b{background:#FF3EA5;border-radius:999px;padding:4px 11px}
 .rm-steps{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);align-items:start}
 .rm-card{--fg:#0b140b;--sub:rgba(11,20,11,.66);--ac:#4f8a00;position:relative;display:flex;flex-direction:column;min-height:330px;padding:clamp(22px,2.4vw,32px);border-radius:22px;color:var(--fg);background:#fffef8;box-shadow:0 1px 0 #fff inset,0 18px 40px -22px rgba(20,35,10,.45),0 0 0 1px rgba(11,20,11,.06);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .rm-card.c2{--ac:#0b140b;--sub:rgba(11,20,11,.74);background:#79D900;margin-top:28px;box-shadow:0 18px 40px -20px rgba(70,130,0,.6)}
@@ -843,7 +763,6 @@ html.loading .hero-sub{animation-play-state:paused}
 /* final cta */
 .final{--jet:#031503;--jet-2:#062006;position:relative;isolation:isolate;overflow:hidden;background:var(--lime);color:var(--ink);text-align:center;padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
 .final .eyebrow{display:block;margin-bottom:22px}
-.final::after{content:"";position:absolute;left:0;right:0;top:50%;height:min(78%,560px);transform:translateY(-52%);z-index:-2;pointer-events:none;background:var(--hands,none) center/100% 100% no-repeat;opacity:.62;mix-blend-mode:multiply}
 #lpf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .final h2{font-size:clamp(38px,8vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;text-shadow:0 4px 40px rgba(121,217,0,.9)}
 .final h3{margin:30px 0 26px;font-size:20px;font-weight:600}
@@ -1027,9 +946,7 @@ html.loading .hero-sub{animation-play-state:paused}
   .chap .grid{grid-template-columns:1fr}
   .num{position:static}
   .offer-side{position:static}
-  .globe{max-width:300px;margin-inline:auto}
-  .globe figcaption{text-align:center}
-  .stage{grid-template-columns:32px 1fr}
+      .stage{grid-template-columns:32px 1fr}
   .stage > div:last-child{grid-column:2}
   .diff .row{grid-template-columns:40px 1fr 24px}
   .gallery{gap:8px}
@@ -1089,11 +1006,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <div class="progress" id="progress"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<a class="annc" id="annc" href="#roadmap" aria-label="Free: your founder brand roadmap"><b>Free</b><span>Your founder brand roadmap</span><i aria-hidden="true">→</i></a>
 
 <header class="hdr" id="hdr">
   <a class="logo" href="#top" aria-label="Zarivaa AI home"><img src="assets/img/logo.png?v=2" alt="Zarivaa AI"></a>
-  <a class="pbtn" href="#apply"><span>Start a project</span><svg class="pbtn-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+  <a class="pbtn" href="#apply"><span>Apply now</span><svg class="pbtn-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
 </header>
 
 <main id="top">
@@ -1109,7 +1025,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     <h1><span><i>We build</i></span><span><i>founder personal</i></span><span><i>brands.</i></span></h1>
     <p class="hero-sub">For founders, experts, and brands ready to amplify their signal, build credibility, and claim authority.</p>
     <div class="ctas">
-      <a class="pbtn" href="#roadmap"><span>Get your free roadmap</span><svg class="pbtn-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+      <a class="pbtn" href="#apply"><span>Apply to work with Zarivaa</span><svg class="pbtn-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
       <a class="link" href="#play">Where we play ↓</a>
     </div>
   </div>
@@ -1126,13 +1042,6 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     </div>
   </div>
 </section>
-
-<div class="plan" id="plan">
-  <div class="plan-stick">
-    <p class="plan-line" aria-label="It’s God’s plan — that’s why you are in Zarivaa."><span class="pw">It’s</span> <span class="pw">God’s</span> <span class="pw">plan</span> <span class="pw">—</span> <span class="pw">that’s</span> <span class="pw">why</span> <span class="pw">you</span> <span class="pw">are</span> <span class="pw">in</span> <span class="pw pw-logo"><img src="assets/img/logo.png?v=2" alt="Zarivaa AI" decoding="async"></span></p>
-    <svg class="plan-fl" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 15 C 70 4, 130 4, 210 13 S 350 22, 414 8"/><path pathLength="1" d="M70 21 C 150 14, 270 14, 350 19"/></svg>
-  </div>
-</div>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="mq1"></div></div>
 
@@ -1156,7 +1065,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <!-- 01 WHERE WE PLAY -->
 <section class="chap" id="play">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><defs><linearGradient id="shGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c8891a"/></linearGradient></defs><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>01</span></div>
+    <div class="num">01</div>
     <div>
       <div class="engine-top">
         <div>
@@ -1218,7 +1127,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <!-- 02 FOUNDER PERSONAL BRANDING -->
 <section class="chap" id="branding">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>02</span></div>
+    <div class="num">02</div>
     <div>
       <span class="eyebrow lime" style="display:block;margin-bottom:16px">Founder personal branding</span>
       <h2 class="reveal">You’ve spent years building your business.<br><span class="sage">But how many people know who you are?</span></h2>
@@ -1236,7 +1145,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <section class="chap light" id="audience">
   <img class="deco" src="assets/img/icon.png" alt="" aria-hidden="true">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>03</span></div>
+    <div class="num">03</div>
     <div>
       <span class="eyebrow" style="display:block;margin-bottom:16px;color:#4f8a00">Our philosophy</span>
       <h2 class="reveal">It's never about creating a brand.<br>It's about creating an audience.</h2>
@@ -1246,7 +1155,6 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       </div>
       <div class="after-stack">
         <p>So why do we have to limit ourselves as founders? Once we've reached the right people through Zarivaa, we can transform your personal identity, as well as your dream identity, into figures and personal satisfaction.</p>
-        <a class="btn dark" href="#roadmap">Get your free roadmap</a>
       </div>
     </div>
   </div>
@@ -1256,7 +1164,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <section class="chap philo" id="one-life">
   <div class="bg"></div>
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>04</span></div>
+    <div class="num">04</div>
     <div>
       <h2 class="ol-big" id="olBig"><span class="ol-p">Imagine having <mark>just one life</mark> as a human, and you made it to become an <mark>entrepreneur</mark> after investing years of hard work, resources, and everything you've got into building your business and creating value for this market.</span> <span class="ol-p ol-hit">But still, people don't even know <mark>the person behind it.</mark></span></h2>
       <p class="ol-sub reveal">“That's just ironic and hurtful. <span>So let's solve this problem.”</span></p>
@@ -1267,9 +1175,8 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <!-- 05 FREE ROADMAP -->
 <section class="chap light" id="roadmap">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>05</span></div>
+    <div class="num">05</div>
     <div>
-      <span class="rm-free reveal"><b>Free</b>Founder Brand Roadmap</span>
       <h2 class="reveal">Your founder brand roadmap.</h2>
       <p class="reveal">A free roadmap for founders to understand their personal brand and identify opportunities to build their identity, authority and audience.</p>
       <div class="rm-steps reveal">
@@ -1277,12 +1184,11 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
         <div class="rm-card c2"><span class="rm-bg" aria-hidden="true"><b>02</b></span><small>Step 02</small><svg class="rm-ic ic2" viewBox="0 0 120 120" aria-hidden="true"><circle class="rg" cx="60" cy="60" r="18"/><circle class="rg" cx="60" cy="60" r="34"/><circle class="rg" cx="60" cy="60" r="50"/><path class="rg" d="M60 10v100M10 60h100"/><g class="sweep"><path d="M60 60L60 10A50 50 0 0 1 100 30Z"/></g><circle class="bl b1" cx="82" cy="38" r="4.5"/><circle class="bl b2" cx="34" cy="78" r="4.5"/><circle class="bl b3" cx="88" cy="84" r="4.5"/><circle class="ct" cx="60" cy="60" r="4"/></svg><h4>Identify</h4><p>The opportunities you are missing.</p></div>
         <div class="rm-card c3"><span class="rm-bg" aria-hidden="true"><b>03</b></span><small>Step 03</small><svg class="rm-ic ic3" viewBox="0 0 120 120" aria-hidden="true"><rect class="bk k1" x="20" y="84" width="80" height="20" rx="4"/><rect class="bk k2" x="30" y="60" width="60" height="20" rx="4"/><rect class="bk k3" x="42" y="36" width="36" height="20" rx="4"/><path class="st" d="M60 8l5 11 12 1.5-9 8 2.5 12L60 34.5 49.500 40.500 52 28.500l-9-8L55 19z"/></svg><h4>Build</h4><p>Your identity, authority and audience.</p></div>
       </div>
-      <a class="btn dark reveal" href="#apply" style="margin-top:40px">Get your free roadmap →</a>
     </div>
   </div>
   <div class="rtl" id="rtl" aria-label="Your 6-week founder brand roadmap">
     <div class="rtl-stick"><div class="rtl-slider">
-      <div class="rtl-img"><img src="assets/img/logo.png?v=2" alt="Zarivaa AI" draggable="false" decoding="async"></div>
+      <div class="rtl-img"><img src="assets/img/logo-dark.png?v=1" alt="Zarivaa AI" draggable="false" decoding="async"></div>
       <div class="rtl-track">
         <div class="rtl-axis"><i class="rtl-pt"></i><i class="rtl-line"></i><i class="rtl-pt"></i></div>
         <div class="rtl-row rtl-up"><div class="rtl-head"><h3>Your 6-week roadmap</h3></div><div class="rtl-its"><div class="rtl-it rtl-t" data-id="w01"><div class="rtl-st"><i class="rtl-d jd-w01"></i><i class="rtl-l jl-w01"></i></div><div class="rtl-tx"><h4><span class="rtl-mk"><span>Week 01 · Understand</span></span></h4><p><span class="rtl-mk"><span>Your personal brand, as it stands today: presence, story and positioning.</span></span></p></div></div><div class="rtl-it rtl-t" data-id="w04"><div class="rtl-st"><i class="rtl-d jd-w04"></i><i class="rtl-l jl-w04"></i></div><div class="rtl-tx"><h4><span class="rtl-mk"><span>Week 03 · Position</span></span></h4><p><span class="rtl-mk"><span>The edge and the message only you can own, made clear.</span></span></p></div></div><div class="rtl-it rtl-t" data-id="w08"><div class="rtl-st"><i class="rtl-d jd-w08"></i><i class="rtl-l jl-w08"></i></div><div class="rtl-tx"><h4><span class="rtl-mk"><span>Week 05 · Build</span></span></h4><p><span class="rtl-mk"><span>Your identity, authority and audience start to take shape.</span></span></p></div></div><div class="rtl-it rtl-t" data-id="w12"><div class="rtl-st"><i class="rtl-d jd-w12"></i><i class="rtl-l jl-w12"></i></div><div class="rtl-tx"><h4><span class="rtl-mk"><span>Week 06 · Launch</span></span></h4><p><span class="rtl-mk"><span>A working system you can run, measure and grow.</span></span></p></div></div></div></div>
@@ -1290,16 +1196,17 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       </div>
     </div></div>
   </div>
+  <div class="rm-cta"><a class="btn dark reveal" href="#apply">Get your free roadmap &rarr;</a></div>
 </section>
 
 <!-- VISION: Kamesh Malhotra -->
 <section class="note" id="vision">
   <div class="wrap">
-    <div class="book">
-    <article class="page page-1">
+    <article class="page">
       <div class="pg-sheet-wrap" aria-hidden="true"><span class="pg-sheet"></span></div>
       <span class="pg-rings" aria-hidden="true"></span>
       <span class="pg-tape tp4" aria-hidden="true"></span>
+      <img class="pg-cut c-sip" src="assets/img/cut-sip.webp" alt="" loading="lazy" decoding="async" draggable="false">
       <img class="pg-cut c-gs" src="assets/img/cut-geese.webp" alt="" loading="lazy" decoding="async" draggable="false">
 
       <svg class="pg-orn" viewBox="-6 -10 132 620" aria-hidden="true"><path class="o-s" pathLength="1" d="M60 40 C 60 80, 40 100, 60 140 S 82 210, 60 250 S 38 320, 60 360 S 82 430, 60 470"/><path class="o-s" pathLength="1" d="M60 44 C 36 34, 34 8, 60 2 C 86 8, 84 34, 60 44Z"/><path class="o-s" pathLength="1" d="M60 44 C 40 44, 14 34, 12 14 C 34 14, 52 26, 60 44Z"/><path class="o-s" pathLength="1" d="M60 44 C 80 44, 106 34, 108 14 C 86 14, 68 26, 60 44Z"/><path class="o-s" pathLength="1" d="M60 12 C 54 22, 54 32, 60 42 C 66 32, 66 22, 60 12Z"/><path class="o-d" pathLength="1" d="M60 -4 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path class="o-s" pathLength="1" d="M62 110L63.1 113.6L64.8 116.9L66.8 119.8L69.2 122.2L71.9 124.1L74.7 125.6L77.6 126.5L80.5 127L83.3 127L86 126.6L88.5 125.8L90.8 124.7L92.8 123.3L94.4 121.6L95.8 119.8L96.8 117.8L97.5 115.8L97.8 113.8L97.8 111.9L97.5 110L97 108.3L96.2 106.7L95.2 105.3L94.1 104.1L92.8 103.2L91.4 102.5L90 102.1L88.7 101.8L87.3 101.8L86 102L84.8 102.4L83.7 102.9L82.8 103.6L81.9 104.4L81.3 105.3L80.8 106.2L80.5 107.2L80.3 108.2L80.3 109.1L80.5 110L80.7 110.8L81.1 111.6L81.6 112.3L82.1 112.8L82.7 113.3L83.4 113.6L84.1 113.8L84.7 113.9L85.4 113.9L86 113.8L86.6 113.7L87.1 113.4L87.6 113.1L87.9 112.7L88.3 112.3L88.5 111.8L88.6 111.3L88.7 110.9L88.7 110.4L88.7 110"/><path class="o-f" pathLength="1" d="M60 98C62.4 84.6 75.5 76.5 86.6 76.9C82 87.4 72.5 97.3 60 98Z"/><path class="o-f" pathLength="1" d="M60 128C72 127.3 81.6 137 83.5 146.6C73.5 144.8 63.1 138.6 60 128Z"/><path class="o-s" pathLength="1" d="M58 190L56.9 193.6L55.2 196.9L53.2 199.8L50.8 202.2L48.1 204.1L45.3 205.6L42.4 206.5L39.5 207L36.7 207L34 206.6L31.5 205.8L29.2 204.7L27.2 203.3L25.6 201.6L24.2 199.8L23.2 197.8L22.5 195.8L22.2 193.8L22.2 191.9L22.5 190L23 188.3L23.8 186.7L24.8 185.3L25.9 184.1L27.2 183.2L28.6 182.5L30 182.1L31.3 181.8L32.7 181.8L34 182L35.2 182.4L36.3 182.9L37.2 183.6L38.1 184.4L38.7 185.3L39.2 186.2L39.5 187.2L39.7 188.2L39.7 189.1L39.5 190L39.3 190.8L38.9 191.6L38.4 192.3L37.9 192.8L37.3 193.3L36.6 193.6L35.9 193.8L35.3 193.9L34.6 193.9L34 193.8L33.4 193.7L32.9 193.4L32.4 193.1L32.1 192.7L31.7 192.3L31.5 191.8L31.4 191.3L31.3 190.9L31.3 190.4L31.3 190"/><path class="o-f" pathLength="1" d="M60 178C46.4 178.7 35.5 167.8 33.4 156.9C44.7 159 56.5 166 60 178Z"/><path class="o-f" pathLength="1" d="M60 208C57.9 219.9 46.4 227 36.5 226.6C40.6 217.3 49 208.6 60 208Z"/><path class="o-s" pathLength="1" d="M62 270L63.1 273.6L64.8 276.9L66.8 279.8L69.2 282.2L71.9 284.1L74.7 285.6L77.6 286.5L80.5 287L83.3 287L86 286.6L88.5 285.8L90.8 284.7L92.8 283.3L94.4 281.6L95.8 279.8L96.8 277.8L97.5 275.8L97.8 273.8L97.8 271.9L97.5 270L97 268.3L96.2 266.7L95.2 265.3L94.1 264.1L92.8 263.2L91.4 262.5L90 262.1L88.7 261.8L87.3 261.8L86 262L84.8 262.4L83.7 262.9L82.8 263.6L81.9 264.4L81.3 265.3L80.8 266.2L80.5 267.2L80.3 268.2L80.3 269.1L80.5 270L80.7 270.8L81.1 271.6L81.6 272.3L82.1 272.8L82.7 273.3L83.4 273.6L84.1 273.8L84.7 273.9L85.4 273.9L86 273.8L86.6 273.7L87.1 273.4L87.6 273.1L87.9 272.7L88.3 272.3L88.5 271.8L88.6 271.3L88.7 270.9L88.7 270.4L88.7 270"/><path class="o-f" pathLength="1" d="M60 258C62.4 244.6 75.5 236.5 86.6 236.9C82 247.4 72.5 257.3 60 258Z"/><path class="o-f" pathLength="1" d="M60 288C72 287.3 81.6 297 83.5 306.6C73.5 304.8 63.1 298.6 60 288Z"/><path class="o-s" pathLength="1" d="M58 350L56.9 353.6L55.2 356.9L53.2 359.8L50.8 362.2L48.1 364.1L45.3 365.6L42.4 366.5L39.5 367L36.7 367L34 366.6L31.5 365.8L29.2 364.7L27.2 363.3L25.6 361.6L24.2 359.8L23.2 357.8L22.5 355.8L22.2 353.8L22.2 351.9L22.5 350L23 348.3L23.8 346.7L24.8 345.3L25.9 344.1L27.2 343.2L28.6 342.5L30 342.1L31.3 341.8L32.7 341.8L34 342L35.2 342.4L36.3 342.9L37.2 343.6L38.1 344.4L38.7 345.3L39.2 346.2L39.5 347.2L39.7 348.2L39.7 349.1L39.5 350L39.3 350.8L38.9 351.6L38.4 352.3L37.9 352.8L37.3 353.3L36.6 353.6L35.9 353.8L35.3 353.9L34.6 353.9L34 353.8L33.4 353.7L32.9 353.4L32.4 353.1L32.1 352.7L31.7 352.3L31.5 351.8L31.4 351.3L31.3 350.9L31.3 350.4L31.3 350"/><path class="o-f" pathLength="1" d="M60 338C46.4 338.7 35.5 327.8 33.4 316.9C44.7 319 56.5 326 60 338Z"/><path class="o-f" pathLength="1" d="M60 368C57.9 379.9 46.4 387 36.5 386.6C40.6 377.3 49 368.6 60 368Z"/><path class="o-s" pathLength="1" d="M62 430L63.1 433.6L64.8 436.9L66.8 439.8L69.2 442.2L71.9 444.1L74.7 445.6L77.6 446.5L80.5 447L83.3 447L86 446.6L88.5 445.8L90.8 444.7L92.8 443.3L94.4 441.6L95.8 439.8L96.8 437.8L97.5 435.8L97.8 433.8L97.8 431.9L97.5 430L97 428.3L96.2 426.7L95.2 425.3L94.1 424.1L92.8 423.2L91.4 422.5L90 422.1L88.7 421.8L87.3 421.8L86 422L84.8 422.4L83.7 422.9L82.8 423.6L81.9 424.4L81.3 425.3L80.8 426.2L80.5 427.2L80.3 428.2L80.3 429.1L80.5 430L80.7 430.8L81.1 431.6L81.6 432.3L82.1 432.8L82.7 433.3L83.4 433.6L84.1 433.8L84.7 433.9L85.4 433.9L86 433.8L86.6 433.7L87.1 433.4L87.6 433.1L87.9 432.7L88.3 432.3L88.5 431.8L88.6 431.3L88.7 430.9L88.7 430.4L88.7 430"/><path class="o-f" pathLength="1" d="M60 418C62.4 404.6 75.5 396.5 86.6 396.9C82 407.4 72.5 417.3 60 418Z"/><path class="o-f" pathLength="1" d="M60 448C72 447.3 81.6 457 83.5 466.6C73.5 464.8 63.1 458.6 60 448Z"/><path class="o-d" pathLength="1" d="M30 150 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M92 230 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M28 310 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M94 390 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M60 262 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-d" pathLength="1" d="M60 340 m-3.5 0 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="o-s" pathLength="1" d="M60 480 C 40 470, 16 478, 6 500 C 24 492, 40 496, 52 508"/><path class="o-s" pathLength="1" d="M60 480 C 80 470, 104 478, 114 500 C 96 492, 80 496, 68 508"/><path class="o-s" pathLength="1" d="M52 506 C 40 512, 28 516, 20 512"/><path class="o-s" pathLength="1" d="M68 506 C 80 512, 92 516, 100 512"/><path class="o-s" pathLength="1" d="M43 504 C 31 516, 21 521, 17 519"/><path class="o-s" pathLength="1" d="M77 504 C 89 516, 99 521, 103 519"/><path class="o-s" pathLength="1" d="M34 502 C 22 520, 14 526, 14 526"/><path class="o-s" pathLength="1" d="M86 502 C 98 520, 106 526, 106 526"/><path class="o-s" pathLength="1" d="M25 500 C 13 524, 7 531, 11 533"/><path class="o-s" pathLength="1" d="M95 500 C 107 524, 113 531, 109 533"/><path class="o-f" pathLength="1" d="M60 484 c-8 0 -12 7 -12 14 c0 9 6 15 12 15 c6 0 12 -6 12 -15 c0 -7 -4 -14 -12 -14Z"/><path class="o-s" pathLength="1" d="M60 540 L 60 590"/><path class="o-d" pathLength="1" d="M60 596 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/></svg>
@@ -1312,6 +1219,11 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       </div>
       <p class="reveal dim">Personal branding isn't about fame; it's about building an audience that understands who you are and why your work matters. AI, technology, creativity and intelligent systems can free founders to focus on innovation, leadership and growth.</p>
       <figure class="pg-eyes" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-eyes2.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+      <p class="reveal dim">Zarivaa aims to bring identity, strategy, creativity, technology and business expansion together. Founders should not have to choose between building a successful business and building an identity of their own. <span class="circ">They deserve both.<svg class="draw" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M112 7 C 44 2, 5 22, 9 44 C 13 68, 82 79, 142 72 C 191 66, 199 40, 186 24 C 171 7, 122 2, 72 9" fill="none" stroke="#002400" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+      <div class="note-row reveal">
+        <p>We're not here just to build brands. We're here to help the people behind them become impossible to overlook.</p>
+        <span class="aside hand"><svg class="draw" viewBox="0 0 60 26" aria-hidden="true"><path pathLength="1" d="M56 8 C 40 2, 18 6, 6 20 M6 20 L 5 9 M6 20 L 17 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>that's the promise</span>
+      </div>
 
 
 
@@ -1320,8 +1232,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
         <svg class="draw" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20 C 36 6, 66 28, 98 14 S 160 3, 196 16" fill="none" stroke="#79D900" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
         <small>Founder</small>
       </div>
+      <a class="ps hand reveal" href="#apply">p.s. let's talk — the form is at the end ↓</a>
 
-      <div class="pg-folio" aria-hidden="true">— one —</div>
+      <img class="pg-cut c-lap" src="assets/img/cut-laptop.webp" alt="" loading="lazy" decoding="async" draggable="false">
+      <div class="pg-folio" aria-hidden="true">— vision —</div>
       <div class="stamp" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="stampC" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
           <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -1331,70 +1245,27 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
         <img src="assets/img/icon.png" alt="">
       </div>
     </article>
-    <article class="page page-2">
-      <div class="pg-sheet-wrap" aria-hidden="true"><span class="pg-sheet"></span></div>
-      <span class="pg-rings" aria-hidden="true"></span>
-      <span class="pg-tape tp5" aria-hidden="true"></span><img class="pg-cut c-sip" src="assets/img/cut-sip.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="pg-tape tp6" aria-hidden="true"></span>
-      <img class="pg-cut c-lap" src="assets/img/cut-laptop.webp" alt="" loading="lazy" decoding="async" draggable="false">
-
-      <h2 class="note-h hand reveal">Identity <span class="ul">&amp; business<svg class="draw" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 60 6, 130 3, 190 9 S 272 16, 296 6" fill="none" stroke="#79D900" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path pathLength="1" d="M36 21 C 110 15, 200 16, 276 13" fill="none" stroke="#79D900" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>, together.</h2>
-
-      <p class="reveal dim">Zarivaa aims to bring identity, strategy, creativity, technology and business expansion together. Founders should not have to choose between building a successful business and building an identity of their own. <span class="circ">They deserve both.<svg class="draw" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M112 7 C 44 2, 5 22, 9 44 C 13 68, 82 79, 142 72 C 191 66, 199 40, 186 24 C 171 7, 122 2, 72 9" fill="none" stroke="#002400" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
-      <p class="reveal dim">We put AI and intelligent systems to work behind the scenes, so founders can focus on decisions, innovation and growth.</p>
-      <figure class="pg-eyes pg-city" aria-hidden="true"><span class="pg-tape tp3"></span><img src="assets/img/cut-city.webp" alt="" loading="lazy" decoding="async" draggable="false"></figure>
-      <div class="note-row reveal">
-        <p>We're not here just to build brands. We're here to help the people behind them become impossible to overlook.</p>
-        <span class="aside hand"><svg class="draw" viewBox="0 0 60 26" aria-hidden="true"><path pathLength="1" d="M56 8 C 40 2, 18 6, 6 20 M6 20 L 5 9 M6 20 L 17 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>that's the promise</span>
-      </div>
-
-      <div class="sig reveal">
-        <span class="sig-name hand">— Archit</span>
-        <svg class="draw" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20 C 36 6, 66 28, 98 14 S 160 3, 196 16" fill="none" stroke="#79D900" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        <small>Zarivaa AI</small>
-      </div>
-      <br>
-      <a class="ps hand reveal" href="#apply">p.s. let's talk — the form is at the end ↓</a>
-      <div class="pg-folio" aria-hidden="true">— two —</div>
-      <div class="stamp" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><defs><path id="stampC2" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
-          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-          <text font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="currentColor"><textPath href="#stampC2" textLength="276" lengthAdjust="spacing">ZARIVAA AI • BOOK TWO • WRITTEN BY ARCHIT • </textPath></text>
-        </svg>
-        <img src="assets/img/icon.png" alt="">
-      </div>
-    </article>
-    </div>
-
   </div>
 </section>
 
-<!-- 06 GLOBAL BRAND CASE STUDIES -->
-<section class="chap" id="cases">
+<!-- 06 HOW ZARIVAA IS DIFFERENT -->
+<section class="chap" id="different">
   <div class="wrap grid">
-    <div class="offer-side">
-      <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>06</span></div>
-      <figure class="globe" id="globe"><canvas role="img" aria-label="Rotating dotted globe"></canvas><figcaption>Drag to rotate</figcaption></figure>
-    </div>
+    <div class="num">06</div>
     <div>
-      <span class="eyebrow lime" style="display:block;margin-bottom:16px">Global brand case studies</span>
-      <h2 class="reveal">Let's understand how the world's biggest brands <span class="sage">became so big.</span></h2>
-      <p class="reveal">Behind every iconic brand is a series of decisions, strategies and ideas that changed the way people see it. Let's break them down and understand what founders can learn from them.</p>
-      <div class="offer-grid reveal">
-        <div><small>Case study 01</small><p><b>Apple</b>Identity, experience and ecosystem.</p></div>
-        <div><small>Case study 02</small><p><b>Nike</b>Emotional connection and storytelling.</p></div>
-        <div><small>Case study 03</small><p><b>Coca-Cola</b>Cultural relevance and brand recognition.</p></div>
-        <div><small>Case study 04</small><p><b>Airbnb</b>Belonging and brand positioning.</p></div>
+      <span class="eyebrow lime" style="display:block;margin-bottom:16px">Why Zarivaa</span>
+      <h2 class="reveal dz-h">How Zarivaa <span class="sage">is different.</span></h2>
+      <p class="reveal">Most studios hand you posts and a logo. Zarivaa builds the whole system behind a founder&rsquo;s name, and then teaches you to run it.</p>
+      <div class="dz">
+        <div class="dz-head" aria-hidden="true"><span></span><span class="dz-ho">Typical studios</span><span class="dz-hz">Zarivaa</span></div>
+        <div class="dz-row reveal"><span class="dz-k">The scope</span><p class="dz-o" data-l="Typical studios">A logo, a content calendar and a handful of posts.</p><p class="dz-z" data-l="Zarivaa">Identity, strategy, creativity, technology and business expansion, run by one team as one system.</p></div>
+        <div class="dz-row reveal"><span class="dz-k">The focus</span><p class="dz-o" data-l="Typical studios">Builds the brand of the business and leaves the founder in the background.</p><p class="dz-z" data-l="Zarivaa">Builds the person behind the business, because founders deserve recognition, not just their companies.</p></div>
+        <div class="dz-row reveal"><span class="dz-k">The technology</span><p class="dz-o" data-l="Typical studios">Manual work, one tool at a time.</p><p class="dz-z" data-l="Zarivaa">AI and intelligent systems carry the heavy lifting, so you focus on decisions, innovation and growth.</p></div>
+        <div class="dz-row reveal"><span class="dz-k">The outcome</span><p class="dz-o" data-l="Typical studios">Followers, likes and reach.</p><p class="dz-z" data-l="Zarivaa">An audience that understands who you are and why your work matters, and the opportunities that follow.</p></div>
+        <div class="dz-row reveal"><span class="dz-k">The handover</span><p class="dz-o" data-l="Typical studios">You stay dependent on the studio.</p><p class="dz-z" data-l="Zarivaa">We teach you or your team to create, distribute and measure it, so the system works long after we&rsquo;re gone.</p></div>
+        <div class="dz-row reveal"><span class="dz-k">The proof</span><p class="dz-o" data-l="Typical studios">Case studies of other people&rsquo;s brands.</p><p class="dz-z" data-l="Zarivaa">We document our own journey openly. Zarivaa is our own case study.</p></div>
       </div>
-      <p class="reveal cases-note">Each case study will explore:</p>
-      <div class="offer-list reveal">
-        <div><small>01</small><span>The brand journey</span></div>
-        <div><small>02</small><span>Key decisions</span></div>
-        <div><small>03</small><span>Marketing</span></div>
-        <div><small>04</small><span>Positioning</span></div>
-        <div><small>05</small><span>Storytelling</span></div>
-        <div><small>06</small><span>Lessons for founders</span></div>
-      </div>
+      <a class="btn dz-cta reveal" href="#apply">See how we&rsquo;d build yours &rarr;</a>
     </div>
   </div>
 </section>
@@ -1402,7 +1273,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <!-- 07 OUR OWN BRAND AS A CASE STUDY -->
 <section class="chap" id="ours" style="padding-top:0">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>07</span></div>
+    <div class="num">07</div>
     <div>
       <h2 class="reveal">Zarivaa — our own brand<br><span class="sage">as a case study.</span></h2>
       <p class="reveal">Before we help other founders build their identity, we believe in applying the same philosophy to ourselves. Zarivaa is not just a company offering personal branding, strategy, creativity and technology. It is also a brand we are building from the ground up — with a vision, a story, a voice and an identity of its own.</p>
@@ -1448,7 +1319,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 <!-- 08 FOUNDER STORIES -->
 <section class="chap" id="stories">
   <div class="wrap grid">
-    <div class="num"><svg viewBox="0 0 200 230" aria-hidden="true"><path class="sh-o" d="M6 6H194V124C194 160 140 196 100 224C60 196 6 160 6 124Z"/><path class="sh-i" d="M20 20H180V122C180 152 134 183 100 206C66 183 20 152 20 122Z"/><circle class="sh-r" cx="100" cy="191" r="15"/><rect class="sh-d" x="93" y="184" width="14" height="14" rx="3" transform="rotate(45 100 191)"/></svg><span>08</span></div>
+    <div class="num">08</div>
     <div>
       <span class="eyebrow lime" style="display:block;margin-bottom:16px">Founder stories</span>
       <h2 class="reveal">Founders who took<br><span class="sage">their one life seriously.</span></h2>
@@ -1468,6 +1339,24 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
 </section>
 
 <!-- CONTACT -->
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow lime">FAQ</span>
+    <h2 class="reveal">Questions, answered.</h2>
+    <div class="qas">
+      <div class="qa reveal open"><button type="button" aria-expanded="true" aria-controls="faq-a0" id="faq-q0"><span>What does Zarivaa AI do?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>We build founder personal brands. Identity, strategy, creativity, technology and business expansion come together, run by one team as one system around you and your business.</p></div></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span>Who is Zarivaa for?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Founders, experts and brands who are ready to amplify their signal, build credibility and claim authority. If the people behind your business are not as well known as the business itself, this is for you.</p></div></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>How long does it take?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>In 6 weeks you will know what to say, who you need to say it to, and how to turn that attention into opportunities, with a system that keeps working long after we are gone.</p></div></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>What is the free founder brand roadmap?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>A free roadmap that helps you understand your personal brand as it stands today, identify the opportunities you are missing, and see how to build your identity, authority and audience.</p></div></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>Do I need an existing audience?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>No. Personal branding is not about fame. It is about building an audience that understands who you are and why your work matters, and we help you build it.</p></div></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>How does AI fit in?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>We help you work out where AI actually pays off, build agents and automations into the way you already work, and set the policies and guardrails that keep its use safe, private and on-brand.</p></div></div></div>
+
+      <div class="qa reveal"><button type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span>How do I get started?</span><i aria-hidden="true">+</i></button><div class="a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Start a project. It is a short application of eight questions about what you want and where your business is today. A strategist will look at it and get back to you with a clear next step.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="final" id="apply">
   <canvas id="lpf" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -1509,7 +1398,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       <a class="df-cta" href="#apply"><span>Start a project</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
     </div>
     <nav aria-label="Studio"><p>Studio</p><ul><li><a href="#branding">Founder branding</a></li><li><a href="#audience">Our philosophy</a></li><li><a href="#vision">Our vision</a></li><li><a href="#roadmap">Free roadmap</a></li></ul></nav>
-    <nav aria-label="Work"><p>Work</p><ul><li><a href="#play">Where we play</a></li><li><a href="#cases">Case studies</a></li><li><a href="#stories">Founder stories</a></li><li><a href="#journey">Our journey</a></li></ul></nav>
+    <nav aria-label="Work"><p>Work</p><ul><li><a href="#play">Where we play</a></li><li><a href="#different">How we&rsquo;re different</a></li><li><a href="#stories">Founder stories</a></li><li><a href="#journey">Our journey</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
     <nav aria-label="Connect"><p>Connect</p><ul><li><a href="#apply">Contact</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
     <div class="df-stamp" aria-hidden="true">
       <svg viewBox="0 0 120 120"><defs><path id="dfStampC" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
@@ -1841,7 +1730,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
       const mob = w < 700, sp = mob ? 4 : 5;
       pr = mob ? 1.2 : 1.7;
       pts = [];
-      if (img) {
+      if (img && w * h < 8e6) {
         const off = document.createElement('canvas'); off.width = w | 0; off.height = h | 0;
         const o = off.getContext('2d', { willReadFrequently: true });
         const ratio = img.width / img.height;
@@ -1931,91 +1820,6 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     im.src = 'assets/img/icon.png';
   })();
 
-  // globe: rotating dotted Earth (vanilla port of "Wireframe Dotted Globe"), drawn in the site's greens
-  (() => {
-    const fig = $('#globe');
-    if (!fig) return;
-    const cv = $('canvas', fig), ctx = cv.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const RAD = Math.PI / 180;
-    let dots = null, rings = [], size = 0, dpr = 1, lon0 = 78, lat0 = 18, vis = false, drag = null, last = 0;
-
-    // orthographic projection centred on (lon0, lat0); returns [x, y, depth] — depth > 0 is the visible side
-    const sp0 = () => [Math.sin(lat0 * RAD), Math.cos(lat0 * RAD)];
-    const proj = (lng, lat, R, c, s0, c0) => {
-      const l = (lng - lon0) * RAD, p = lat * RAD, cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
-      return [c + R * cp * Math.sin(l), c - R * (c0 * sp - s0 * cp * cl), s0 * sp + c0 * cp * cl];
-    };
-    // polyline of [lng, lat, lng, lat, …], broken wherever it passes behind the globe
-    const line = (pts, R, c, s0, c0) => {
-      let pen = false;
-      for (let i = 0; i < pts.length; i += 2) {
-        const [x, y, z] = proj(pts[i], pts[i + 1], R, c, s0, c0);
-        if (z > 0) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false;
-      }
-    };
-    const grat = [];
-    for (let lng = -180; lng < 180; lng += 15) { const m = []; for (let lat = -90; lat <= 90; lat += 3) m.push(lng, lat); grat.push(m); }
-    for (let lat = -75; lat <= 75; lat += 15) { const m = []; for (let lng = -180; lng <= 180; lng += 3) m.push(lng, lat); grat.push(m); }
-
-    function render() {
-      if (!size) return;
-      const c = size / 2, R = size / 2 - 2, [s0, c0] = sp0(), k = size / 360;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, size, size);
-      ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2);
-      ctx.fillStyle = '#062006'; ctx.fill();
-      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(121,217,0,.55)'; ctx.stroke();
-      ctx.beginPath(); grat.forEach(g => line(g, R, c, s0, c0));
-      ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(241,241,233,.09)'; ctx.stroke();
-      if (!dots) return;
-      ctx.beginPath(); rings.forEach(r => line(r, R, c, s0, c0));
-      ctx.lineWidth = .9; ctx.strokeStyle = 'rgba(121,217,0,.5)'; ctx.stroke();
-      const r = Math.max(.7, 1.1 * k);
-      ctx.beginPath();
-      for (let i = 0; i < dots.length; i += 2) {
-        const [x, y, z] = proj(dots[i], dots[i + 1], R, c, s0, c0);
-        if (z > .02) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-      }
-      ctx.fillStyle = 'rgba(121,217,0,.82)'; ctx.fill();
-    }
-
-    function fit() {
-      size = Math.round(cv.clientWidth); dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = cv.height = size * dpr;
-      render();
-    }
-    function tick(now) {
-      const dt = Math.min(.05, (now - (last || now)) / 1e3); last = now;
-      if (!drag) lon0 -= 10 * dt;
-      render();
-      if (vis && !still) requestAnimationFrame(tick); else last = 0;
-    }
-
-    cv.addEventListener('pointerdown', e => {
-      drag = { x: e.clientX, y: e.clientY, lon: lon0, lat: lat0 };
-      cv.setPointerCapture(e.pointerId); fig.classList.add('grab');
-    });
-    cv.addEventListener('pointermove', e => {
-      if (!drag) return;
-      lon0 = drag.lon - (e.clientX - drag.x) * .4;
-      lat0 = Math.max(-80, Math.min(80, drag.lat + (e.clientY - drag.y) * .4));
-      if (still || !vis) render();
-    });
-    const end = () => { drag = null; fig.classList.remove('grab'); };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-
-    new ResizeObserver(fit).observe(cv);
-    new IntersectionObserver(([en]) => {
-      const was = vis; vis = en.isIntersecting;
-      if (vis && !was && !still) requestAnimationFrame(tick);
-    }).observe(fig);
-    let gl = false;
-    new IntersectionObserver((es, o) => { if (gl || !es[0].isIntersecting) return; gl = true; o.disconnect();
-      fetch('assets/data/globe.json').then(r => r.json()).then(d => { dots = d.dots; rings = d.rings; render(); })
-        .catch(() => fig.classList.add('nodata')); }, { rootMargin: '900px 0px' }).observe(fig);
-  })();
-
   // cursor: the Zarivaa logo. The dot leads (it is the hot spot); the "re" mark follows on a soft lag and
   // settles where it sits in the logo — below-left of the dot. Links grow it, pressing squeezes it.
   (() => {
@@ -2027,7 +1831,7 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     document.body.append(mark, dot);
     const OX = -27.7, OY = 4.7; // dot → mark offset, from the logo's own geometry
     let x = 0, y = 0, mx = 0, my = 0, sc = 1, tsc = 1, ds = 1, tds = 1, rot = 0, trot = 0, on = false, raf = 0;
-    const HOT = 'a,button,[role=button],summary,label,.app-opt,.stage,.clip,.card,#globe canvas';
+    const HOT = 'a,button,[role=button],summary,label,.app-opt,.stage,.clip,.card';
     const LIME = '.final,.pbtn,.btn:not(.dark),.mcta a,.tape';
     const frame = () => {
       mx += (x - mx) * lag; my += (y - my) * lag;
@@ -2556,11 +2360,6 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     gsap.to('.chap .deco', { rotate: 40, yPercent: -20, ease: 'none',
       scrollTrigger: { trigger: '.chap .deco', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-    // offer: figures and list rows stagger in
-    gsap.from('.offer-grid > div', { y: 30, opacity: 0, duration: .9, ease: 'expo.out', stagger: .08,
-      scrollTrigger: { trigger: '.offer-grid', start: 'top 85%', once: true } });
-    gsap.from('.offer-list > div', { x: -24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06,
-      scrollTrigger: { trigger: '.offer-list', start: 'top 85%', once: true } });
 
     // marquees speed up (and reverse) with scroll velocity, then ease back to cruising speed
     const anims = $$('.marquee .track').map(t => t.getAnimations()[0]).filter(Boolean);
@@ -3303,10 +3102,10 @@ html.zr-ld .ld{display:block;position:fixed;inset:0;z-index:95}
     const l0 = (mobile() ? 0.3 : 0.25) * vh, l1 = mobile() ? 0.8 * H - 0.5 * vh : 0.92 * H - vh;
     gsap.set(line, { width: reduce ? lineMax + '%' : lineMax * clamp((sy + l0) / Math.max(1, l1 + l0)) + '%' });
     if (reduce) return;
-    const pos = mobile() ? POSM : POS;
+    const vw = innerWidth, from = vw * 0.94, to = vw * (mobile() ? 0.42 : 0.55);
     tls.forEach((tl, i) => {
-      const a = pos[i][0] / 100 * H - vh * 0.3, b = pos[i][1] / 100 * H - vh * 0.5;
-      tl.progress(clamp((sy - a) / Math.max(1, b - a)));
+      const it = root.querySelector('[data-id="' + ids[i] + '"]'); if (!it) return;
+      tl.progress(clamp((from - it.getBoundingClientRect().left) / (from - to)));
     });
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -3360,48 +3159,6 @@ document.querySelectorAll('#vision .page').forEach(pg => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const eyes = pg.querySelector('.pg-eyes'), geese = pg.querySelector('.c-gs');
   if (reduce || !window.gsap) return;
-  // 1. split every text node into words > characters (skipping svg), keep nested markup
-  const blocks = [...pg.querySelectorAll('.note-kick, .note-h, p, .sig-name, .sig small, .ps')];
-  const prepared = blocks.map(el => {
-    const chars = [];
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          if (!n.nodeValue.trim()) return;
-          const frag = document.createDocumentFragment();
-          n.nodeValue.split(/(\s+)/).forEach(tok => {
-            if (!tok) return;
-            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span'); w.className = 'tww';
-            [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'tw'; c.textContent = ch; w.appendChild(c); chars.push(c); });
-            frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== 'svg' && !n.classList.contains('tww')) walk(n);
-      });
-    };
-    walk(el);
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    return { el, chars, done: false };
-  });
-  const type = b => {
-    if (b.done) return; b.done = true;
-    const n = b.chars.length, per = Math.min(0.026, 3.4 / Math.max(1, n)), o = { i: 0 };
-    let last = -1;
-    gsap.to(o, { i: n, duration: n * per, ease: 'none', onUpdate() {
-      const k = Math.floor(o.i);
-      for (let j = last + 1; j < k; j++) { b.chars[j].classList.add('on'); }
-      if (last >= 0 && b.chars[last]) b.chars[last].classList.remove('cur');
-      if (k > 0 && k <= n) b.chars[k - 1].classList.add('cur');
-      last = k - 1;
-    }, onComplete() { b.el.classList.add('typed'); b.chars.forEach(c => c.classList.add('on')); if (b.chars[last]) b.chars[last].classList.remove('cur'); } });
-  };
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const b = prepared.find(p => p.el === e.target); if (b) { io.unobserve(e.target); const bk = pg.closest('.book'); if (bk && bk.classList.contains('pre')) bk.addEventListener('bookopen', () => setTimeout(() => type(b), 350), { once: true }); else type(b); }
-  }), { threshold: .2, rootMargin: '0px 0px -8% 0px' });
-  prepared.forEach(b => io.observe(b.el));
-
   // 2. cutouts
   if (eyes) {
     gsap.set(eyes, { opacity: 0, scale: 1.25, rotation: 5 });
@@ -3420,29 +3177,6 @@ document.querySelectorAll('#vision .page').forEach(pg => {
 
 </script>
 <script>
-(() => {
-  const el = document.getElementById('plan'); if (!el) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ws = [...el.querySelectorAll('.pw')], paths = el.querySelectorAll('.plan-fl path'), n = ws.length;
-  const clamp = v => Math.max(0, Math.min(1, v));
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const r = el.getBoundingClientRect(), vh = innerHeight, p = clamp(-r.top / Math.max(1, r.height - vh));
-    const P = p * (n + 1.4) - 0.2;
-    ws.forEach((w, i) => {
-      const k = clamp(P - i);
-      w.style.opacity = k > 0 ? 1 : 0;
-      w.style.clipPath = 'inset(-15% ' + ((1 - k) * 104).toFixed(1) + '% -30% 0)';
-      w.style.transform = 'translateY(' + ((1 - k) * 8).toFixed(1) + 'px)';
-    });
-    const f = clamp((P - (n - 0.4)) / 1.2);
-    paths.forEach(pa => { pa.style.strokeDashoffset = (1 - f).toFixed(3); });
-  };
-  const q = () => { if (!raf) raf = requestAnimationFrame(update); };
-  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('load', q);
-  update();
-})();
 </script>
 <script>
 /* section 4: words reveal in as you scroll; highlighted words are written in cursive */
@@ -3549,9 +3283,19 @@ document.querySelectorAll('#vision .page').forEach(pg => {
 <script>
 /* heavy background pictures load when their section is close */
 (() => {
-  const map = [['#apply', '--hands', 'assets/img/contact-hands.webp'], ['#one-life', '--philo', 'assets/img/p3.webp']];
+  const map = [['#one-life', '--philo', 'assets/img/p3.webp']];
   map.forEach(([sel, v, url]) => { const el = document.querySelector(sel); if (!el) return;
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.style.setProperty(v, 'url(' + url + ')'); o.disconnect(); } }, { rootMargin: '1400px 0px' }).observe(el); });
+})();
+</script>
+<script>
+(() => {
+  const qas = [...document.querySelectorAll('#faq .qa')];
+  qas.forEach(q => q.querySelector('button').addEventListener('click', () => {
+    const open = !q.classList.contains('open');
+    qas.forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if (open) { q.classList.add('open'); q.querySelector('button').setAttribute('aria-expanded', 'true'); }
+  }));
 })();
 </script>
 </body>
