@@ -3590,9 +3590,9 @@ document.querySelectorAll('#vision .page').forEach(pg => {
 <ellipse class="m-w" cx="40" cy="67" rx="4.2" ry="5.2" fill="#8a2b1b" stroke="#0b140b" stroke-width="2.4"/>
 </g><path id="zmALo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/><path id="zmARo" fill="none" stroke="#0b140b" stroke-width="9" stroke-linecap="round"/>
 <path id="zmALi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/><path id="zmARi" fill="none" stroke="#79D900" stroke-width="4.6" stroke-linecap="round"/>
-</svg><span class="zm-host" id="zmHost"></span></div><span class="zm-name">Zaru</span><div class="zm-b" id="zmB"></div></div>
+</svg><span class="zm-host" id="zmHost"></span></div><span class="zm-name">Zari</span><div class="zm-b" id="zmB"></div></div>
 <script>
-/* Zaru: a small mascot that jumps over headings and cards, hangs on section numbers and talks */
+/* Zari: a small mascot that jumps over headings and cards, hangs on section numbers and talks */
 (() => {
   if (!window.gsap) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3697,7 +3697,7 @@ document.querySelectorAll('#vision .page').forEach(pg => {
     apply(Math.min(vw() - 80, Math.max(20, vw() * .5)), -120); gsap.set(zm, { opacity: 1 });
     jumpTo(t.el, t.kind); requestAnimationFrame(follow);
   };
-  /* drag Zaru with the cursor or a finger */
+  /* drag Zari with the cursor or a finger */
   let dr = null, moved = false;
   inner.addEventListener('pointerdown', e => {
     dr = { id: e.pointerId, sx: e.clientX, sy: e.clientY, on: false }; moved = false;
@@ -3738,7 +3738,7 @@ document.querySelectorAll('#vision .page').forEach(pg => {
       window.__readSection(sec, { pitch: 1.7, rate: 1.2, onEnd: () => { stopReading(); mood('happy'); speak('All done! Tap me again anytime.', 2600); clearTimeout(timer); timer = setTimeout(hop, 3500); } });
       return;
     }
-    const lines = ["Hi, I'm Zaru!", 'Boing! Zaru here!', 'Tickle tickle!', 'Scroll on, founder!'], t = lines[Math.floor(Math.random() * lines.length)];
+    const lines = ["Hi, I'm Zari!", 'Boing! Zari here!', 'Tickle tickle!', 'Scroll on, founder!'], t = lines[Math.floor(Math.random() * lines.length)];
     mood('happy'); speak(t, 2400);
     gsap.fromTo(inner, { scaleY: .8, scaleX: 1.18 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.35)' });
     const sy = window.speechSynthesis; if (sy && window.SpeechSynthesisUtterance) { sy.cancel(); const u = new SpeechSynthesisUtterance(t); u.pitch = 1.7; u.rate = 1.15; sy.speak(u); }
